@@ -1,0 +1,51 @@
+# NOTE for cPanel users: MultiPHP Manager stores your PHP version as a
+# "cPanel-generated handler" block in the .htaccess of your document root.
+# If you overwrite this file during an update, re-select PHP 8.2+ in
+# MultiPHP Manager (or copy that block back) or the site will run old PHP.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Visitor counter pretty URL: /api/views/USERNAME
+    RewriteRule ^api/views/([A-Za-z0-9-]{1,39})/?$ api/visitor-counter.php?username=$1 [L,QSA]
+    # Pretty page URLs: /editor -> editor.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([a-z]+)/?$ $1.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Enable after HTTPS is confirmed working:
+    # Header always set Strict-Transport-Security "max-age=31536000"
+    <FilesMatch "\.(css|svg|woff2|png|webp)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+    # ES modules import each other without version stamps: always revalidate (cheap 304s).
+    <FilesMatch "\.js$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <FilesMatch "\.json$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType image/svg+xml .svg
+    AddType application/json .json
+</IfModule>
+
+# Block dotfiles and stray license/markdown files
+<FilesMatch "^\.|\.md$">
+    Require all denied
+</FilesMatch>

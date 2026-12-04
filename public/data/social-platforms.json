@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "social": [
+    { "id": "github", "name": "GitHub", "logo": "github", "icon": "github.svg", "color": "#181717", "prefix": "https://github.com/", "placeholder": "username" },
+    { "id": "linkedin", "name": "LinkedIn", "logo": null, "icon": null, "color": "#0A66C2", "prefix": "https://www.linkedin.com/in/", "placeholder": "username" },
+    { "id": "x", "name": "X / Twitter", "logo": "x", "icon": "x.svg", "color": "#000000", "prefix": "https://x.com/", "placeholder": "handle" },
+    { "id": "facebook", "name": "Facebook", "logo": "facebook", "icon": "facebook.svg", "color": "#0866FF", "prefix": "https://www.facebook.com/", "placeholder": "username" },
+    { "id": "instagram", "name": "Instagram", "logo": "instagram", "icon": "instagram.svg", "color": "#E4405F", "prefix": "https://www.instagram.com/", "placeholder": "username" },
+    { "id": "youtube", "name": "YouTube", "logo": "youtube", "icon": "youtube.svg", "color": "#FF0000", "prefix": "https://www.youtube.com/@", "placeholder": "channel" },
+    { "id": "tiktok", "name": "TikTok", "logo": "tiktok", "icon": "tiktok.svg", "color": "#000000", "prefix": "https://www.tiktok.com/@", "placeholder": "username" },
+    { "id": "discord", "name": "Discord", "logo": "discord", "icon": "discord.svg", "color": "#5865F2", "prefix": "https://discord.gg/", "placeholder": "invite code or full URL" },
+    { "id": "reddit", "name": "Reddit", "logo": "reddit", "icon": "reddit.svg", "color": "#FF4500", "prefix": "https://www.reddit.com/user/", "placeholder": "username" },
+    { "id": "medium", "name": "Medium", "logo": "medium", "icon": "medium.svg", "color": "#000000", "prefix": "https://medium.com/@", "placeholder": "username" },
+    { "id": "devto", "name": "Dev.to", "logo": "devdotto", "icon": "devdotto.svg", "color": "#0A0A0A", "prefix": "https://dev.to/", "placeholder": "username" },
+    { "id": "hashnode", "name": "Hashnode", "logo": "hashnode", "icon": "hashnode.svg", "color": "#2962FF", "prefix": "https://hashnode.com/@", "placeholder": "username" },
+    { "id": "stackoverflow", "name": "Stack Overflow", "logo": "stackoverflow", "icon": "stackoverflow.svg", "color": "#F58025", "prefix": "https://stackoverflow.com/users/", "placeholder": "user id" },
+    { "id": "twitch", "name": "Twitch", "logo": "twitch", "icon": "twitch.svg", "color": "#9146FF", "prefix": "https://www.twitch.tv/", "placeholder": "channel" },
+    { "id": "mastodon", "name": "Mastodon", "logo": "mastodon", "icon": "mastodon.svg", "color": "#6364FF", "prefix": "", "placeholder": "https://mastodon.social/@you" },
+    { "id": "bluesky", "name": "Bluesky", "logo": "bluesky", "icon": "bluesky.svg", "color": "#1185FE", "prefix": "https://bsky.app/profile/", "placeholder": "you.bsky.social" },
+    { "id": "kaggle", "name": "Kaggle", "logo": "kaggle", "icon": "kaggle.svg", "color": "#20BEFF", "prefix": "https://www.kaggle.com/", "placeholder": "username" },
+    { "id": "leetcode", "name": "LeetCode", "logo": "leetcode", "icon": "leetcode.svg", "color": "#FFA116", "prefix": "https://leetcode.com/u/", "placeholder": "username" },
+    { "id": "dribbble", "name": "Dribbble", "logo": "dribbble", "icon": "dribbble.svg", "color": "#EA4C89", "prefix": "https://dribbble.com/", "placeholder": "username" },
+    { "id": "behance", "name": "Behance", "logo": "behance", "icon": "behance.svg", "color": "#1769FF", "prefix": "https://www.behance.net/", "placeholder": "username" },
+    { "id": "substack", "name": "Substack", "logo": "substack", "icon": "substack.svg", "color": "#FF6719", "prefix": "", "placeholder": "https://you.substack.com" },
+    { "id": "telegram", "name": "Telegram", "logo": "telegram", "icon": "telegram.svg", "color": "#26A5E4", "prefix": "https://t.me/", "placeholder": "username" },
+    { "id": "whatsapp", "name": "WhatsApp", "logo": "whatsapp", "icon": "whatsapp.svg", "color": "#25D366", "prefix": "https://wa.me/", "placeholder": "phone number with country code" },
+    { "id": "website", "name": "Website", "logo": "googlechrome", "icon": "googlechrome.svg", "color": "#4285F4", "prefix": "", "placeholder": "https://example.com" },
+    { "id": "rss", "name": "Blog / RSS", "logo": "rss", "icon": "rss.svg", "color": "#FFA500", "prefix": "", "placeholder": "https://example.com/feed.xml" },
+    { "id": "email", "name": "Email", "logo": "gmail", "icon": "gmail.svg", "color": "#EA4335", "prefix": "mailto:", "placeholder": "you@example.com", "type": "email" }
+  ],
+  "donation": [
+    { "id": "githubsponsors", "name": "GitHub Sponsors", "logo": "githubsponsors", "icon": "githubsponsors.svg", "color": "#EA4AAA", "prefix": "https://github.com/sponsors/", "placeholder": "username", "text": "Sponsor" },
+    { "id": "buymeacoffee", "name": "Buy Me a Coffee", "logo": "buymeacoffee", "icon": "buymeacoffee.svg", "color": "#FFDD00", "prefix": "https://www.buymeacoffee.com/", "placeholder": "username", "text": "Buy me a coffee", "textColor": "black" },
+    { "id": "kofi", "name": "Ko-fi", "logo": "kofi", "icon": "kofi.svg", "color": "#FF5E5B", "prefix": "https://ko-fi.com/", "placeholder": "username", "text": "Support on Ko-fi" },
+    { "id": "patreon", "name": "Patreon", "logo": "patreon", "icon": "patreon.svg", "color": "#000000", "prefix": "https://www.patreon.com/", "placeholder": "username", "text": "Patreon" },
+    { "id": "opencollective", "name": "Open Collective", "logo": "opencollective", "icon": "opencollective.svg", "color": "#7FADF2", "prefix": "https://opencollective.com/", "placeholder": "collective", "text": "Open Collective" },
+    { "id": "paypal", "name": "PayPal", "logo": "paypal", "icon": "paypal.svg", "color": "#003087", "prefix": "https://www.paypal.me/", "placeholder": "username", "text": "PayPal" },
+    { "id": "custom", "name": "Custom link", "logo": null, "icon": null, "color": "#6E40C9", "prefix": "", "placeholder": "https://…", "text": "Support me" }
+  ]
+}

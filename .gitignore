@@ -1,0 +1,11 @@
+/config/config.php
+/storage/cache/*
+/storage/logs/*
+/storage/counters/*
+/storage/.salt
+!/storage/**/.gitkeep
+node_modules/
+.DS_Store
+/storage/admin/
+/storage/backups/
+/storage/sessions/

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "styles": [
+    { "id": "flat", "name": "Flat" },
+    { "id": "flat-square", "name": "Flat square" },
+    { "id": "plastic", "name": "Plastic" },
+    { "id": "for-the-badge", "name": "For the badge" },
+    { "id": "social", "name": "Social" }
+  ]
+}

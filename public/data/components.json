@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "providers": {
+    "stats":     { "name": "github-readme-stats", "base": "https://github-readme-stats.vercel.app/api" },
+    "langs":     { "name": "github-readme-stats (top languages)", "base": "https://github-readme-stats.vercel.app/api/top-langs/" },
+    "pin":       { "name": "github-readme-stats (repo pin card)", "base": "https://github-readme-stats.vercel.app/api/pin/" },
+    "streak":    { "name": "GitHub Readme Streak Stats", "base": "https://streak-stats.demolab.com" },
+    "activity":  { "name": "GitHub Readme Activity Graph", "base": "https://github-readme-activity-graph.vercel.app/graph" },
+    "summary":   { "name": "GitHub Profile Summary Cards", "base": "https://github-profile-summary-cards.vercel.app/api/cards/profile-details" },
+    "trophies":  { "name": "GitHub Profile Trophy", "base": "https://github-profile-trophy.vercel.app/" },
+    "typing":    { "name": "Readme Typing SVG", "base": "https://readme-typing-svg.demolab.com" },
+    "quotes":    { "name": "GitHub Readme Quotes", "base": "https://quotes-github-readme.vercel.app/api" },
+    "jokes":     { "name": "Readme Jokes", "base": "https://readme-jokes.vercel.app/api" },
+    "simpleicons": { "name": "Simple Icons CDN", "base": "https://cdn.simpleicons.org" },
+    "shields":   { "name": "Shields.io", "base": "https://img.shields.io" },
+    "komarev":   { "name": "Komarev profile views counter", "base": "https://komarev.com/ghpvc/" }
+  },
+  "statsThemes": ["default", "dark", "radical", "merko", "gruvbox", "tokyonight", "onedark", "cobalt", "synthwave", "highcontrast", "dracula", "github_dark", "transparent", "chartreuse-dark", "nord", "catppuccin_mocha", "rose_pine", "aura"],
+  "trophyThemes": ["flat", "onedark", "gruvbox", "dracula", "monokai", "chalk", "nord", "alduin", "darkhub", "juicyfresh", "buddhism", "oldie", "radical", "onestar", "discord", "algolia", "gitdimmed", "tokyonight", "matrix", "apprentice", "dark_dimmed", "dark_lover"],
+  "trophyTypes": ["Stars", "Commits", "Followers", "PullRequest", "Issues", "Repositories", "Experience", "MultiLanguage", "Reviews", "AchieveSuperRank", "AchieveSSRank", "AchieveSRank", "AllSuperRank", "Joined2020", "LongTimeAccount", "AncientAccount", "OGAccount"],
+  "activityThemes": ["default", "github", "github-compact", "react-dark", "tokyo-night", "dracula", "radical", "merko", "gruvbox", "nord", "synthwave-84", "minimal", "high-contrast"],
+  "quoteThemes": ["light", "dark", "radical", "merko", "gruvbox", "tokyonight", "onedark", "cobalt", "synthwave", "highcontrast", "dracula"],
+  "intros": [
+    { "role": "General", "text": "I'm a developer who enjoys turning ideas into simple, reliable software. I care about clean code, good documentation and shipping things people actually use." },
+    { "role": "Full Stack", "text": "Full stack developer building fast web applications end-to-end — from database schema to pixel-perfect UI." },
+    { "role": "Backend", "text": "Backend engineer focused on APIs, data modelling and systems that stay up. I like boring technology that works." },
+    { "role": "Frontend", "text": "Frontend developer who sweats the details: accessibility, performance and interfaces that feel right." },
+    { "role": "AI / ML", "text": "Machine learning engineer working on LLM applications, retrieval and model evaluation. I like bridging research and production." },
+    { "role": "Data", "text": "Data scientist who turns messy data into clear answers, with a soft spot for good visualisations." },
+    { "role": "DevOps", "text": "DevOps engineer automating infrastructure, CI/CD and observability so teams can ship with confidence." },
+    { "role": "Security", "text": "Security engineer interested in application security, threat modelling and capture-the-flag challenges." },
+    { "role": "Student", "text": "Computer science student learning in public. Currently building small projects and contributing to open source." },
+    { "role": "Open Source", "text": "Open source maintainer. Most of my work happens in public — issues and pull requests are always welcome." }
+  ],
+  "aboutPrompts": [
+    { "key": "working_on", "emoji": "🔭", "label": "I'm currently working on", "example": "a self-hosted analytics dashboard" },
+    { "key": "learning", "emoji": "🌱", "label": "I'm currently learning", "example": "Rust and distributed systems" },
+    { "key": "collaborate", "emoji": "👯", "label": "I'm looking to collaborate on", "example": "open source developer tools" },
+    { "key": "help_with", "emoji": "🤝", "label": "I'm looking for help with", "example": "writing better documentation" },
+    { "key": "ask_me", "emoji": "💬", "label": "Ask me about", "example": "Python, PHP and AI" },
+    { "key": "reach_me", "emoji": "📫", "label": "How to reach me", "example": "developer@example.com" },
+    { "key": "pronouns", "emoji": "😄", "label": "Pronouns", "example": "they/them" },
+    { "key": "fun_fact", "emoji": "⚡", "label": "Fun fact", "example": "I debug best with a cup of tea" }
+  ],
+  "devQuotes": [
+    "Talk is cheap. Show me the code. — Linus Torvalds",
+    "Programs must be written for people to read, and only incidentally for machines to execute. — Harold Abelson",
+    "Simplicity is prerequisite for reliability. — Edsger W. Dijkstra",
+    "First, solve the problem. Then, write the code. — John Johnson",
+    "Make it work, make it right, make it fast. — Kent Beck",
+    "Premature optimization is the root of all evil. — Donald Knuth",
+    "The best error message is the one that never shows up. — Thomas Fuchs",
+    "Code is like humor. When you have to explain it, it's bad. — Cory House",
+    "Any fool can write code that a computer can understand. Good programmers write code that humans can understand. — Martin Fowler",
+    "It works on my machine. — Every developer, eventually"
+  ]
+}

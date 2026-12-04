@@ -1,0 +1,21 @@
+# NOTE for cPanel users: MultiPHP Manager stores your PHP version as a
+# "cPanel-generated handler" block in the .htaccess of your document root.
+# If you overwrite this file during an update, re-select PHP 8.2+ in
+# MultiPHP Manager (or copy that block back) or the site will run old PHP.
+
+# Used only when the whole project is uploaded into public_html and the
+# document root cannot be pointed at public/. Routes every request into
+# public/ so app/, storage/, database/ and config/ are never reachable.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Fallback if mod_rewrite is unavailable: refuse private files outright.
+<FilesMatch "^(README\.md|LICENSE|config\.example\.php|.*\.sql|.*\.mjs)$">
+    Require all denied
+</FilesMatch>

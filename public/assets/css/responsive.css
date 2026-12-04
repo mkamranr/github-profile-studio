@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Responsive behaviour — desktop: 3 columns; tablet: 2 columns + preview
+   slide-over; mobile: single column with tabs and a fixed action bar.
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero .inner { grid-template-columns: 1fr; }
+  .demo-card { transform: none; max-width: 560px; }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .doc-layout { grid-template-columns: 1fr; }
+  .doc-toc { position: static; flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (max-width: 760px) {
+  .site-header .inner { gap: 10px; }
+  .nav-toggle { display: inline-flex; margin-left: auto; }
+  .site-nav {
+    display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch;
+    padding: 10px 16px 16px; background: var(--bg); border-bottom: 1px solid var(--border);
+  }
+  .site-nav.open { display: flex; }
+  .site-header .header-actions .gh-star { display: none; }
+  .hero { padding: 44px 0 36px; }
+  .feature-grid, .steps { grid-template-columns: 1fr; }
+  .section { padding: 48px 0; }
+  .demo-stats { grid-template-columns: repeat(3, 1fr); }
+  .contrib i:nth-child(n+141) { display: none; }
+}
+
+/* ---------- Editor: tablet ---------- */
+@media (max-width: 1199px) {
+  .ed-main { grid-template-columns: 200px 1fr; }
+  .ed-preview {
+    position: fixed; z-index: 60; top: 60px; right: 0; bottom: 0; width: min(640px, 92vw);
+    transform: translateX(100%); transition: transform .2s ease; box-shadow: var(--shadow);
+  }
+  body.preview-open .ed-preview { transform: none; }
+  .pv-close { display: inline-flex; }
+  .tb-preview-toggle { display: inline-flex !important; }
+  .ed-topbar .brand small { display: none; }
+}
+
+@media (max-width: 900px) {
+  .ed-topbar .tb-label { display: none; }
+  .ed-topbar .brand-name { display: none; }
+  .ed-topbar .btn:not(.btn-icon) { padding: 0 10px; }
+}
+
+/* ---------- Editor: mobile ---------- */
+@media (max-width: 760px) {
+  .ed-topbar { height: auto; flex-wrap: wrap; padding: 8px 10px; gap: 8px; }
+  .ed-topbar .brand small, .ed-topbar .brand span.brand-name { display: none; }
+  .gh-fetch { order: 5; flex-basis: 100%; max-width: none; }
+  .ed-topbar .tb-copy, .ed-topbar .tb-download, .tb-preview-toggle, .tb-sep { display: none !important; }
+  .ed-topbar .spacer { display: block; }
+
+  .ed-main { grid-template-columns: 1fr; position: relative; }
+  .ed-sidebar {
+    flex-direction: row; overflow-x: auto; overflow-y: hidden; border-right: 0; border-bottom: 1px solid var(--border);
+    padding: 8px; gap: 4px; scrollbar-width: none; position: sticky; top: 0;
+  }
+  .ed-sidebar::-webkit-scrollbar { display: none; }
+  .ed-nav-label, .ed-sidebar .promo { display: none; }
+  .ed-nav-item { width: auto; flex: none; padding: 7px 11px; font-size: 13px; white-space: nowrap; }
+  .ed-nav-item .state-dot { display: none; }
+  .ed-main { grid-template-rows: auto 1fr; }
+  .panel-inner { padding: 16px 14px 120px; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .panel-head { flex-wrap: wrap; }
+  .panel-head .actions { margin-left: 0; }
+
+  .ed-preview {
+    top: 0; width: 100%; position: fixed; z-index: 55; bottom: 64px; transform: translateX(100%);
+    box-shadow: none; border-left: 0;
+  }
+  body.preview-open .ed-preview { transform: none; }
+  .ed-preview { top: var(--topbar-h, 108px); }
+  .ed-preview .ed-actions { display: none; }
+  .pv-scroll { padding: 10px; }
+  .markdown-body { padding: 16px; }
+
+  .ed-mobile-bar {
+    display: flex; position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; height: 64px; gap: 6px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--bg-elev); border-top: 1px solid var(--border);
+  }
+  .ed-mobile-bar .btn { flex: 1; height: 46px; padding: 0 8px; }
+  .ed-mobile-bar .segmented { flex: 2.2; display: flex; flex-wrap: nowrap; }
+  .ed-mobile-bar .segmented button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 8px; }
+  .ed-mobile-bar .btn { flex: 1; }
+  .toast-stack { bottom: 76px; left: 10px; right: 10px; }
+  .toast { max-width: none; }
+}
+
+/* iOS Safari zooms the page when focusing inputs smaller than 16px */
+@media (max-width: 760px) and (pointer: coarse) {
+  input[type="text"], input[type="url"], input[type="email"], input[type="number"], input[type="search"], select, textarea { font-size: 16px; }
+}
