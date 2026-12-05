@@ -20,7 +20,7 @@ $chips = [['python', 'Python', '#3776AB'], ['react', 'React', '#087EA4'], ['dock
     <div class="container inner">
       <div>
         <span class="eyebrow"><span class="dot"></span> Free forever · No sign-up · No API key</span>
-        <h1>Create Your Perfect<br>GitHub <span class="grad-text">Profile README</span></h1>
+        <h1>Create Your Perfect<br><span class="grad-text">GitHub Profile README</span></h1>
         <p class="lead">Build a stunning GitHub profile in minutes. Customize your profile, add statistics, showcase your tech stack, and generate your README for free.</p>
         <div class="cta">
           <a class="btn btn-primary btn-lg" href="<?= e(url('editor.php')) ?>"><?= icon('rocket') ?> Start Creating <?= icon('arrow-right') ?></a>
@@ -65,7 +65,7 @@ $chips = [['python', 'Python', '#3776AB'], ['react', 'React', '#087EA4'], ['dock
       </div>
       <div class="feature-grid">
         <?php foreach ([
-            ['layout-template', 'Professional templates', '15 ready-made layouts for engineers, data scientists, students and more.'],
+            ['layout-template', 'Professional templates', '26 ready-made layouts for engineers, designers, researchers, students and more.'],
             ['chart-column', 'GitHub statistics', 'Stats cards, top languages, contribution streaks and activity graphs.'],
             ['code-xml', 'Tech stack', 'Search 450+ languages, frameworks and tools. Badges, icons or plain text.'],
             ['share-2', 'Social links', '25+ platforms with validated links and matching badges.'],

@@ -11,6 +11,7 @@ $nav = [
     'Build' => [
         'profile' => ['user', 'Profile'],
         'templates' => ['layout-template', 'Templates'],
+        'import' => ['upload', 'Import README'],
         'layout' => ['layers', 'Sections'],
         'about' => ['book-open', 'About Me'],
         'tech' => ['code-xml', 'Tech Stack'],
@@ -38,6 +39,11 @@ $config = [
     'selfBase' => Security::baseUrl(),
     'sprite'   => asset('assets/icons/general/sprite.svg'),
     'counter'  => Config::get('visitor.driver') !== 'disabled',
+    'features' => [
+        'oauth' => App\Services\GitHubOAuth::enabled(),
+        'accounts' => App\Services\GitHubOAuth::enabled() && (bool) Config::get('accounts.enabled'),
+        'ai' => App\Services\AiService::enabled(),
+    ],
     'providers'=> array_filter((array) Config::get('providers', []), static fn ($v) => is_string($v) && str_starts_with($v, 'https://')),
 ];
 
@@ -49,7 +55,7 @@ page_header([
 ]);
 ?>
 <header class="ed-topbar">
-  <a class="brand" href="<?= e(url('')) ?>">
+  <a class="brand" href="<?= e(url('')) ?>" aria-label="<?= e(Config::get('app.name')) ?>">
     <img src="<?= e(asset('assets/images/logo.svg')) ?>" alt="" width="32" height="32">
     <span class="brand-name"><?= e(Config::get('app.name')) ?><small>Profile README Editor</small></span>
   </a>
@@ -59,7 +65,7 @@ page_header([
       <label class="sr-only" for="gh-username">GitHub username</label>
       <input type="text" id="gh-username" name="username" placeholder="Enter your GitHub username…" maxlength="39" spellcheck="false" autocapitalize="off" inputmode="text">
     </div>
-    <button class="btn btn-primary" type="submit" id="gh-submit"><?= icon('search') ?><span class="tb-label">Fetch Profile</span></button>
+    <button class="btn btn-primary" type="submit" id="gh-submit" aria-label="Fetch Profile"><?= icon('search') ?><span class="tb-label">Fetch Profile</span></button>
   </form>
   <div class="spacer"></div>
   <div class="tb-group">
@@ -67,9 +73,11 @@ page_header([
     <button class="btn btn-ghost btn-icon" type="button" id="btn-redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><?= icon('redo-2') ?></button>
   </div>
   <span class="tb-sep"></span>
-  <button class="btn btn-outline tb-preview-toggle" type="button" id="btn-preview-toggle" aria-controls="preview" aria-expanded="false"><?= icon('panel-right') ?><span class="tb-label">Preview</span></button>
-  <button class="btn btn-outline tb-copy" type="button" data-action="copy"><?= icon('copy') ?><span class="tb-label">Copy</span></button>
-  <button class="btn btn-primary tb-download" type="button" data-action="download"><?= icon('download') ?><span class="tb-label">Download</span></button>
+  <button class="btn btn-outline tb-preview-toggle" type="button" id="btn-preview-toggle" aria-controls="preview" aria-expanded="false" aria-label="Preview"><?= icon('panel-right') ?><span class="tb-label">Preview</span></button>
+  <button class="btn btn-outline tb-copy" type="button" data-action="copy" aria-label="Copy Markdown"><?= icon('copy') ?><span class="tb-label">Copy</span></button>
+  <button class="btn btn-primary tb-download" type="button" data-action="download" aria-label="Download README.md"><?= icon('download') ?><span class="tb-label">Download</span></button>
+  <span id="account-slot"></span>
+  <?php language_switcher(); ?>
   <?php theme_toggle(); ?>
 </header>
 
@@ -108,6 +116,10 @@ page_header([
       <button class="btn btn-ghost btn-sm btn-icon pv-close" type="button" id="btn-preview-close" aria-label="Close preview"><?= icon('x') ?></button>
     </div>
     <div class="pv-scroll">
+      <details class="pv-checklist" id="pv-checklist" hidden>
+        <summary><span class="ck-score" id="ck-score">0/0</span><span class="ck-title">Profile checklist</span><span class="ck-sub muted" id="ck-sub"></span></summary>
+        <ul class="ck-list" id="ck-list"></ul>
+      </details>
       <div class="pv-warnings" id="pv-warnings" aria-live="polite"></div>
       <div id="pv-view-preview" role="tabpanel" aria-labelledby="tab-preview">
         <div class="pv-frame" id="pv-frame" data-pv-theme="dark">
@@ -128,17 +140,18 @@ page_header([
   </aside>
 </div>
 
-<div class="ed-mobile-bar">
+<nav class="ed-mobile-bar" aria-label="Editor actions">
   <div class="segmented" role="group" aria-label="View">
     <button type="button" data-mobile-view="edit" aria-pressed="true"><?= icon('pencil', 'icon icon-sm') ?> Edit</button>
     <button type="button" data-mobile-view="preview" aria-pressed="false"><?= icon('eye', 'icon icon-sm') ?> Preview</button>
   </div>
   <button class="btn btn-outline" type="button" data-action="copy" aria-label="Copy Markdown"><?= icon('copy') ?></button>
   <button class="btn btn-primary" type="button" data-action="download" aria-label="Download README.md"><?= icon('download') ?></button>
-</div>
+</nav>
 
 <div class="toast-stack" id="toasts" role="status" aria-live="polite"></div>
 <script type="application/json" id="gps-config"><?= json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?></script>
+<?php i18n_scripts(); ?>
 <script src="<?= e(asset('assets/vendor/marked.min.js')) ?>" defer></script>
 <script src="<?= e(asset('assets/vendor/purify.min.js')) ?>" defer></script>
 <script type="module" src="<?= e(asset('assets/js/editor.js')) ?>"></script>

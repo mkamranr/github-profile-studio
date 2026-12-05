@@ -52,6 +52,19 @@ final class GitHubController
         }
     }
 
+    public function readme(): never
+    {
+        $username = $this->guard();
+        try {
+            $data = $this->github->profileReadme($username);
+            $cache = $data['cache'];
+            unset($data['cache']);
+            Response::ok($data, 300, ['cache' => $cache]);
+        } catch (GitHubException $e) {
+            $this->fail($e);
+        }
+    }
+
     public function statistics(): never
     {
         $username = $this->guard();

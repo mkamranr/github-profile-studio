@@ -1,0 +1,814 @@
+0|+ Logros
+1|+ Certificaciones
+2|+ Información de contacto
+3|+ Proyectos actuales
+4|+ Formación
+5|+ Proyectos destacados
+6|+ Intereses
+7|+ Contribuciones open source
+8|+ Publicaciones
+9|+ Experiencia laboral
+10|Un gran saludo centrado con tu eslogan debajo.
+11|Unas pocas líneas sinceras y enlaces simples. Sin insignias ni imágenes.
+12|Un toque de personalidad. Cada elemento es opcional y se puede desactivar.
+13|Una insignia de visitas que cuenta cuántas veces se carga tu README.
+14|Una fila de trofeos de logros del servicio GitHub Profile Trophy.
+15|Un banner ondulado con tu nombre (capsule-render) o tu propia imagen.
+16|IA / ML
+17|IA / ML y datos
+18|Ingeniero/a de IA/ML
+19|APIs, datos y servicios, con lenguajes y bases de datos en primer plano.
+20|Acerca de
+21|Sobre mí
+22|Sobre mí
+23|Texto sobre ti
+24|Sobre la vista previa
+25|Gráfico de actividad
+26|Añadir
+27|Añadir una insignia desde una URL de imagen
+28|Añadir una tecnología personalizada
+29|Añadir un enlace
+30|Añadir un proyecto manualmente
+31|Añadir una sección
+32|Añade una forma de contactarte
+33|Añade cualquier sección. El contenido es Markdown, así que funciona todo lo que admite GitHub.
+34|Añadir insignia
+35|Añadir sección personalizada
+36|Añadir enlace
+37|Añadir proyecto
+38|Añadir los lenguajes principales al stack
+39|Añadir los repositorios principales a Proyectos
+40|Añade tu nombre
+41|Añade tu stack, estadísticas y enlaces. La vista previa se actualiza mientras escribes.
+42|Añade pequeños subtítulos como Lenguajes, Frontend, Bases de datos.
+43|Alineación
+44|Todo
+45|Analizar
+46|Análisis, notebooks y visualización, con secciones personalizadas listas para publicaciones.
+47|Cualquier insignia de Shields.io: etiqueta, mensaje, colores, logo y estilo.
+48|Cualquier slug de simpleicons.org.
+49|Apariencia
+50|¿Aplicar un diseño compartido?
+51|Aplicar diseño
+52|Primero las apps: plataformas, frameworks y proyectos listos para las tiendas.
+53|¿Estás seguro?
+54|El guardado automático no está disponible (el almacenamiento del navegador está lleno o bloqueado). Exporta tu configuración para conservar una copia.
+55|Avatar
+56|El avatar necesita una URL de imagen
+57|Backend
+58|Desarrollador/a backend
+59|Copia de seguridad y restauración
+60|Insignia añadida.
+61|Creador de insignias
+62|Estilo de insignia
+63|Insignias
+64|Banner
+65|Banner (capsule-render)
+66|Sección en blanco
+67|Azul
+68|Colores de marca
+69|Crear
+70|Crea un perfil de GitHub impresionante en minutos. Personaliza tu perfil, añade estadísticas, muestra tu stack tecnológico y genera tu README gratis.
+71|Crea cualquier insignia de Shields.io: estado, disponibilidad, certificaciones, enlaces.
+72|Creando cosas con Python y TypeScript\nEntusiasta del open source
+73|Estilo del botón
+74|Cancelar
+75|Pie de foto (opcional)
+76|URL de la imagen de la tarjeta
+77|Tarjetas
+78|Catálogo
+79|Filtro de categoría
+80|Centro
+81|Centrado
+82|Encabezados centrados, alineados a la izquierda, con animación de escritura o banner, con avatar opcional.
+83|Elige una plantilla
+84|Elige qué secciones aparecen y arrástralas para ordenarlas.
+85|Encabezado clásico alineado a la izquierda. Combina bien con un avatar a la derecha.
+86|Perfil limpio y sénior para arquitectos: plataformas, certificaciones e impacto.
+87|Borrar todo
+88|Perfil orientado a clientes: servicios, insignia de disponibilidad, proyectos y contacto primero.
+89|Cerrar
+90|Cerrar vista previa
+91|Cloud y DevOps
+92|Arquitecto/a cloud
+93|Cloud, CI/CD y observabilidad, con un gráfico de actividad que muestra el ritmo.
+94|Animación de programación
+95|Color
+96|El color debe ser un valor hexadecimal de 6 dígitos.
+97|Colorido y visual, con stack basado en iconos y un encabezado animado.
+98|Compacto
+99|Biblioteca de componentes
+100|Componentes
+101|Componentes · GitHub Profile Studio
+102|Conciso
+103|Filas de trofeos configurables con temas y filtro por trofeo.
+104|Configuración importada.
+105|Confirmar
+106|Contenido (Markdown)
+107|Gráfico de actividad de contribuciones
+108|Resumen del calendario de contribuciones (GitHub Profile Summary Cards).
+109|Estadísticas de contribuciones
+110|Racha de contribuciones
+111|Rachas de contribuciones
+112|Contribuciones
+113|Contribuciones en el último año
+114|Contribuciones, patrocinadores y repositorios fijados en primer plano.
+115|Copiar
+116|Copiar Markdown
+117|Copia o descarga
+118|Copia el Markdown o descarga README.md. Exporta tu configuración como JSON.
+119|Copia tu README
+120|No se pudo obtener el README.
+121|No se pudo obtener el perfil.
+122|No se pudo importar: el archivo no es un profile-config.json válido.
+123|No se pudieron cargar los datos de plataformas; los enlaces sociales no se muestran temporalmente en la vista previa.
+124|No se pudieron cargar los repositorios.
+125|Contar commits de todos los tiempos
+126|Contador
+127|Color del contador
+128|Conteo
+129|Los números provienen solo de tus repositorios públicos. Las tarjetas de estadísticas de tu README las genera el proveedor de estadísticas y pueden incluir más.
+130|Crea el
+131|Crea un enlace que abre el editor con tu diseño actual: orden de secciones, títulos, estilo del encabezado, estilos de insignias y temas. Nunca se incluyen tu nombre, enlaces, textos ni usuario.
+132|Crea hoy un perfil de GitHub increíble
+133|Créalo en segundos
+134|Crear enlace para compartir
+135|Desarrollador/a creativo/a
+136|Trabajo / empresa actual
+137|Racha actual, racha más larga y contribuciones totales.
+138|Escuchando ahora
+139|Secciones personalizadas
+140|Imagen de banner personalizada (opcional)
+141|Color personalizado
+142|Secciones personalizadas
+143|Personaliza
+144|Ingeniero/a de ciberseguridad
+145|Contribuciones diarias del último mes.
+146|Oscuro
+147|Vista previa oscura
+148|Perfil oscuro con estilo de terminal para investigación de seguridad y CTF.
+149|Datos
+150|Científico/a de datos
+151|Bases de datos
+152|Eliminar
+153|Eliminar y recargar
+154|Eliminar los datos guardados en este navegador
+155|Eliminado.
+156|Descripción
+157|Detallado
+158|Detalles
+159|Citas de desarrolladores, chistes, memes, animaciones y saludos.
+160|DevOps
+161|Ingeniero/a DevOps
+162|Developer Advocate / Redactor/a técnico/a
+163|Cita de desarrollador (estática)
+164|Las secciones desactivadas conservan su configuración y se pueden volver a activar en cualquier momento.
+165|Mostrar como
+166|Nombre visible
+167|Estilo de visualización
+168|Docs
+169|Documentación
+170|La documentación está disponible en inglés.
+171|Documentación · GitHub Profile Studio
+172|Enlaces de donación
+173|Donaciones
+174|Listo
+175|Dona
+176|Dona (vertical)
+177|Descargar
+178|Descargar README.md
+179|Arrastra para reordenar
+180|Widgets dinámicos
+181|Cada línea rellenada se convierte en una viñeta con emoji. Deja una línea vacía para omitirla.
+182|Cada plantilla define el orden de las secciones, los títulos, el estilo de las insignias y el diseño de las estadísticas. Tu contenido se conserva al cambiar de plantilla.
+183|Editar
+184|Editor
+185|Secciones del editor
+186|Editor · GitHub Profile Studio
+187|Formación
+188|Ingeniero/a de sistemas embebidos e IoT
+189|Activar todo
+190|Primero introduce un usuario de GitHub.
+191|Introduce un nombre para la tecnología.
+192|Introduce un nombre de proyecto.
+193|Introduce una URL de imagen https://.
+194|Introduce tu usuario de GitHub en la barra superior para elegir entre tus repositorios públicos.
+195|Tu usuario de GitHub…
+196|Introduce tu usuario
+197|Cada bloque se puede activar o desactivar, reordenar y cambiar de estilo en el editor.
+198|Todas las tarjetas: estadísticas, lenguajes, racha, gráfico de actividad y trofeos.
+199|Todo lo que necesita un gran perfil
+200|Introducciones de ejemplo
+201|Ejemplo de un perfil generado
+202|Experiencia, formación, certificaciones: cualquier título con Markdown.
+203|Explorar plantillas
+204|Exportar configuración
+205|Proveedores externos
+206|Líneas adicionales (una por línea)
+207|Extras
+208|Funciones
+209|Obtener perfil
+210|Obtener de GitHub
+211|Obtén tu perfil de GitHub o pega un enlace de imagen https://.
+212|Obteniendo…
+213|Se rellena automáticamente al obtener tu perfil de GitHub.
+214|Corregir
+215|Plano
+216|Plano cuadrado
+217|Fuente
+218|Pie de página
+219|Texto del pie de página
+220|Pie de página, proveedores externos, copia de seguridad y restablecimiento.
+221|Para diseñadores-desarrolladores: herramientas de diseño junto al código, mucho espacio en blanco.
+222|For the badge
+223|Forks
+224|Texto Markdown libre más preguntas guiadas: en qué trabajas, qué aprendes, pregúntame sobre…
+225|Gratis para siempre
+226|Gratis para siempre · Sin registro · Sin clave API
+227|Freelance — Contrátame
+228|Cercano
+229|Diseño amigable para quienes aprenden: qué estudias, construyes y persigues.
+230|De cero a README en menos de un minuto
+231|Frontend
+232|Desarrollador/a frontend
+233|Frontend, backend e infraestructura: la imagen completa, agrupada por capas.
+234|Full stack
+235|Desarrollador/a full stack
+236|Diversión
+237|Componentes divertidos
+238|Componentes divertidos
+239|URL del GIF
+240|Desarrollador/a de videojuegos
+241|General
+242|Markdown generado
+243|Color del banner generado
+244|Empezar
+245|Generador de README para perfiles de GitHub
+246|GitHub Profile Studio — Generador de README para perfiles de GitHub
+247|GitHub Sponsors, Buy Me a Coffee, Ko-fi, Patreon, Open Collective, PayPal.
+248|Estadísticas de GitHub
+249|GitHub oscuro
+250|GitHub carga las imágenes del README a través de su propio proxy y puede haber cachés intermedias, así que el número refleja solicitudes de imagen, no visitantes únicos garantizados. La vista previa del editor nunca aumenta tu contador.
+251|Perfil de GitHub
+252|Estadísticas de GitHub
+253|Trofeos de GitHub
+254|No se encontró el usuario de GitHub. Revisa la ortografía e inténtalo de nuevo.
+255|Usuario de GitHub
+256|Usuario o URL de GitHub
+257|Usuario de GitHub del que obtener el README
+258|La API de GitHub no está disponible ahora mismo. Inténtalo más tarde.
+259|Se alcanzó el límite de la API de GitHub. Inténtalo de nuevo en unos minutos.
+260|Degradado
+261|Estilo hacker verde sobre negro con encabezado de escritura y energía monoespaciada.
+262|Saludo
+263|Agrupar por categoría
+264|Perfil donde el hardware se une al software: firmware, robótica e IoT.
+265|Encabezado
+266|Encabezado y perfil
+267|Estilo del encabezado
+268|Título
+269|Título (opcional)
+270|Color hexadecimal, p. ej. 6E40C9
+271|Hexadecimal o nombre, p. ej. 2F81F7, blue
+272|Hola 👋, soy
+273|Ocultar bordes de las tarjetas
+274|Ocultar títulos de las tarjetas
+275|Ocultar marcos de los trofeos
+276|Destaca los repositorios de los que estás más orgulloso.
+277|Inicio
+278|Horizontal
+279|Separadores horizontales entre secciones
+280|Soy un desarrollador al que le gusta…\n\nPuedes usar **negrita**, _cursiva_, [enlaces](https://example.com) y listas.
+281|Color de los iconos
+282|Tamaño de los iconos (px)
+283|Origen de los iconos
+284|Iconos
+285|Solo iconos
+286|URL de la imagen
+287|URL de la imagen (opcional)
+288|Ancho de la imagen (opcional)
+289|Las imágenes de fuentes desconocidas y el texto libre se conservan en secciones personalizadas.
+290|Importar
+291|Importar README
+292|Importar un README
+293|Importar configuración
+294|Archivo de configuración a importar
+295|Modo de importación
+296|Importante
+297|Incluir viñetas de empresa y ubicación
+298|Incluir forks
+299|Incluir en el README
+300|Incluir mi stack tecnológico
+301|Incluir contribuciones privadas
+302|En lugar de solo el año actual.
+303|Introducción
+304|Tarjeta de chiste
+305|Komarev (servicio externo)
+306|Contador Komarev
+307|Etiqueta
+308|Etiqueta (opcional)
+309|Fondo de la etiqueta
+310|Color de la etiqueta
+311|Idioma
+312|Distribución de lenguajes en tus repositorios públicos.
+313|Lenguajes
+314|Diseño de lenguajes
+315|Diseño
+316|Deja un campo vacío para usar el valor por defecto. Apunta un campo a tu propia instancia si una pública es lenta o tiene límite de uso.
+317|Déjalo vacío para generar un banner ondulado con tu nombre.
+318|Izquierda
+319|Alineado a la izquierda
+320|Texto izquierdo
+321|Deja que la gente apoye tu trabajo. Son solo enlaces: esta app no procesa ningún pago.
+322|Claro
+323|Vista previa clara
+324|Rapidísimo
+325|Enlace
+326|Enlace (opcional)
+327|Enlaza al menos un perfil: LinkedIn, X, una web o un email.
+328|Enlazar las tarjetas a mi perfil de GitHub
+329|Enlace creado: cópialo del cuadro.
+330|Enlace eliminado.
+331|Texto del enlace
+332|Enlaces
+333|Lista
+334|Tarjetas de estadísticas en vivo generadas por servicios open source cuando alguien visita tu perfil.
+335|Cargando el editor…
+336|Cargando…
+337|Ubicación
+338|La ubicación y la empresa aparecen como viñetas en Sobre mí (puedes desactivarlo allí). Añade tu web como enlace social para mostrarla como insignia.
+339|Logo
+340|Color del logo
+341|Slug del logo
+342|Contenido Markdown
+343|Meme
+344|Combinar con mi perfil
+345|Mensaje
+346|Desarrollador/a minimalista
+347|Perfil minimalista
+348|Móvil
+349|Desarrollador/a móvil
+350|Perfil oscuro moderno
+351|Más estrellas
+352|Lenguajes más usados
+353|Más estrellas
+354|Nombre
+355|Nombre y titular
+356|Nombre del perfil guardado
+357|Nombres
+358|Sin conexión. Revisa tu conexión e inténtalo de nuevo.
+359|Aún no hay insignias.
+360|Aún no hay secciones personalizadas.
+361|Sin título
+362|Aún no hay enlaces. Añade el primero arriba.
+363|Aún no hay proyectos. Elige entre tus repositorios abajo o añade uno manualmente.
+364|Sin registro
+365|Aún no hay perfiles guardados.
+366|Sin registro. Tu trabajo se guarda en este navegador.
+367|No encontrado
+368|Ahora no
+369|Aún no hay nada que copiar: primero añade contenido.
+370|Aún no hay nada que descargar: primero añade contenido.
+371|Número de lenguajes
+372|En esta página
+373|Una o dos frases sobre lo que haces. Admite Markdown.
+374|Exportación en un clic
+375|Solo muestra los números que GitHub expone públicamente (requiere activar «Contribuciones privadas» en tu configuración de GitHub).
+376|Open source
+377|Colaborador/a open source
+378|Abrir menú
+379|Opcional, p. ej. 555
+380|Orden
+381|Párrafo (admite Markdown)
+382|Pega cualquier URL HTTPS de insignia, por ejemplo una insignia dinámica de Shields.io, de estado de CI o de certificación.
+383|Pégalo en el README del repositorio que se llama como tu usuario.
+384|Primero pega u obtén un README.
+385|Pega aquí el Markdown de tu README.md actual…
+386|Web personal
+387|Elige una plantilla, rellena unos pocos campos y obtén Markdown limpio y compatible con GitHub para pegar directamente en el repositorio de tu perfil.
+388|Elegir otra
+389|Elige repositorios públicos y muéstralos como lista, tabla o tarjetas fijadas.
+390|Circular
+391|Plástico
+392|Plataforma
+393|Divertido
+394|Diseño divertido para devs de videojuegos: motores, game jams y proyectos jugables primero.
+395|Perfil divertido con animación, citas, chistes y herramientas de programación creativa.
+396|Diseño pulido y atractivo para reclutadores, con estadísticas y una muestra de proyectos.
+397|Populares
+398|El preset es demasiado grande.
+399|Presets:
+400|Vista previa
+401|La vista previa aparece cuando se define un usuario.
+402|La vista previa es aproximada: el renderizado de GitHub puede variar ligeramente.
+403|Tema de la vista previa
+404|Privacidad
+405|Profesional
+406|Perfil profesional de IA y machine learning con las herramientas de modelos al frente.
+407|Ingeniero/a de software profesional
+408|Plantillas profesionales
+409|Perfil
+410|README de perfil
+411|Editor de README de perfil
+412|Lista de comprobación del perfil
+413|Encabezado del perfil
+414|Nombre del perfil, p. ej. «Perfil principal»
+415|Perfil restablecido.
+416|Estadísticas del perfil
+417|Tarjeta de resumen del perfil
+418|Visitas al perfil
+419|Muestra de proyectos
+420|Proyectos
+421|Proveedor
+422|Proveedores restablecidos.
+423|Publicaciones, intereses de investigación y código reproducible: tranquilo y centrado en el texto.
+424|Publicar en GitHub
+425|Python, PHP e IA
+426|Ingeniero/a de QA / pruebas
+427|Diseño centrado en la calidad: frameworks de pruebas, automatización y fiabilidad.
+428|Datos rápidos
+429|Inicio rápido
+430|Cita
+431|Las tarjetas de citas y chistes las sirven servicios open source externos (cámbialos en Configuración → Proveedores). Para un perfil totalmente estático, usa la cita de desarrollador.
+432|Tarjeta de cita
+433|¡README copiado al portapapeles!
+434|README importado. Revisa cada sección y ajusta lo que no cuadre.
+435|Vista previa del README
+436|Plantillas de README
+437|README.md descargado.
+438|Color aleatorio
+439|Chiste aleatorio para desarrolladores (cambia en cada visita)
+440|Tarjeta de chiste aleatorio
+441|Cita aleatoria de programación (cambia en cada visita)
+442|Tarjeta de cita aleatoria
+443|Recientes
+444|Actualizados recientemente
+445|Rehacer
+446|Rehacer (Ctrl+Mayús+Z)
+447|Actualizar lista
+448|Reordenar lista
+449|Reemplazar mi perfil
+450|Tarjetas de repositorio
+451|Información de repositorios
+452|La información de repositorios no está disponible ahora mismo.
+453|Tarjeta fijada de repositorio
+454|Investigador/a / Académico/a
+455|Restablecer
+456|Restablecer todos los proveedores
+457|Restablecer todo el perfil
+458|Restablecer todo
+459|Restablecer sección
+460|Terminal retro
+461|Reintentar
+462|Estadísticas completas
+463|Derecha
+464|Texto derecho (opcional)
+465|Filas
+466|Rust y sistemas distribuidos
+467|Guardar el perfil actual
+468|Guardado en este navegador.
+469|Perfiles guardados
+470|Los perfiles guardados no están disponibles ahora mismo.
+471|Busca entre más de 450 lenguajes, frameworks y herramientas. Insignias, iconos o texto.
+472|Buscar repositorios
+473|Buscar tecnologías
+474|Busca en el catálogo y haz clic para añadir. Arrastra las fichas seleccionadas para reordenarlas.
+475|Sección eliminada.
+476|Título de la sección
+477|Título de la sección (se admiten emojis)
+478|Sección restablecida.
+479|Sección a restablecer
+480|Secciones
+481|Seguridad
+482|Seleccionadas
+483|Contador SVG autoalojado con etiqueta, colores y estilo personalizados.
+484|Los iconos autoalojados se cargan desde este sitio, así que mantenlo en línea.
+485|Autoalojamiento
+486|Define tu usuario de GitHub
+487|Primero define tu usuario de GitHub.
+488|Configuración
+489|Enlace para compartir
+490|Enlace copiado. Contiene solo tu diseño y estilos: ni nombre, ni enlaces, ni textos.
+491|Comparte tu diseño
+492|Diseño compartido aplicado.
+493|Introducción breve, un stack compacto y tus enlaces. Nada más.
+494|Introducción breve
+495|Mostrar una tarjeta de «escuchando ahora»
+496|Mostrar una cita de desarrollador
+497|Mostrar un meme de programación
+498|Mostrar un saludo para visitantes
+499|Mostrar un GIF animado
+500|Mostrar el avatar en el encabezado
+501|Mostrar icono de ojo
+502|Mostrar iconos en la tarjeta de estadísticas
+503|Presume de tu racha actual y más larga con temas configurables.
+504|Mostrar estos trofeos
+505|Muestra tus logros
+506|Escaparate
+507|Muestra tus habilidades
+508|Lado a lado
+509|Iniciar sesión
+510|Iniciar sesión con GitHub
+511|Inicia sesión con GitHub para guardar perfiles en este servidor y abrirlos en cualquier dispositivo.
+512|Inicia sesión con GitHub para ver tus commits, pull requests, revisiones y rachas del último año, incluidos los recuentos de contribuciones privadas si los compartes en GitHub.
+513|Cerrar sesión
+514|Error al iniciar sesión. Inténtalo de nuevo.
+515|Se canceló el inicio de sesión.
+516|Sesión cerrada.
+517|Slug de Simple Icons (opcional)
+518|Slug de Simple Icons, p. ej. python
+519|Saltar al contenido
+520|Estética oscura y elegante con encabezado de escritura, trofeos y tarjetas temáticas.
+521|Contratos inteligentes, dApps y proyectos on-chain con un aspecto oscuro y tecnológico.
+522|Social
+523|Enlaces sociales
+524|Enlaces sociales
+525|Ordenar repositorios
+526|Código fuente
+527|Espaciado (px)
+528|Apilado
+529|Estrellas, commits, pull requests, issues y contribuciones, con un rango.
+530|Empezar a crear
+531|Empieza con un diseño que encaje con tu rol. Cambia lo que quieras después.
+532|Empezar con un ejemplo
+533|Empieza con el README de perfil que ya tienes. Se reconocen insignias, enlaces, estadísticas y secciones; lo demás se conserva como sección personalizada.
+534|¿Empezar de cero con un perfil vacío? Puedes deshacerlo hasta que recargues la página.
+535|Empieza de cero con el README importado (se conserva tu configuración de proveedores). Puedes deshacerlo.
+536|Estadísticas
+537|Las estadísticas necesitan tu usuario de GitHub. Introdúcelo en la barra superior (no hace falta obtener el perfil).
+538|Las estadísticas, los trofeos y el contador de visitas se omiten del README hasta que se define un usuario.
+539|Las estadísticas, los trofeos, los encabezados animados, las citas y los chistes son imágenes servidas por servicios open source independientes. Su disponibilidad y límites escapan al control de esta app; puedes cambiar o desactivar cualquier proveedor en la Configuración del editor.
+540|Perfil centrado en estadísticas
+541|Estadísticas
+542|Tarjeta de estadísticas
+543|Tarjeta de estadísticas, lenguajes principales, racha, resumen del perfil y gráfico de actividad.
+544|Tarjetas de estadísticas, lenguajes principales, rachas de contribuciones y gráficos de actividad.
+545|Proveedores de estadísticas
+546|Se guardan en este servidor bajo tu cuenta de GitHub. Solo tú puedes verlos.
+547|Estadísticas de racha
+548|Estudiante
+549|Estudiante / Principiante
+550|Estilo
+551|Sugerir con IA
+552|Sugerencia aplicada: edítala para que suene a ti.
+553|Las sugerencias pueden fallar: revísalas siempre.
+554|Admite títulos, listas, enlaces, tablas, bloques de código y el HTML que admite GitHub.
+555|Sorpréndeme
+556|Cambiar el tema de color
+557|Cambiar entre tema claro y oscuro
+558|Tabla
+559|Eslogan / titular
+560|Stack tecnológico
+561|Stack tecnológico
+562|Stack tecnológico vaciado.
+563|Las tecnologías sin icono (p. ej. Java, AWS, VS Code, retirados de Simple Icons por motivos de marca) se muestran como insignia de texto.
+564|Cuenta algo sobre ti
+565|Cuenta a los visitantes qué haces, qué estás aprendiendo y cómo contactarte.
+566|Plantillas
+567|Plantillas · GitHub Profile Studio
+568|Pruebas
+569|Texto
+570|Color del texto
+571|Enlaces de texto
+572|¡Gracias por tu visita!
+573|Esa URL no es válida.
+574|Eso no parece un usuario de GitHub válido.
+575|Ese archivo supera los 200 KB.
+576|Ese archivo es demasiado grande para ser una exportación de configuración.
+577|El contador se asocia a tu usuario de GitHub. Introdúcelo en la barra superior.
+578|El enlace no es una URL válida.
+579|Primero se escribe el eslogan y después estas líneas en orden.
+580|Tema
+581|Estas tarjetas las sirven servicios de terceros (configurables en Configuración → Proveedores). Sus números provienen de los datos públicos de GitHub, pueden estar en caché y diferir de tu página de perfil. Las instancias públicas a veces tienen límites de uso; alojar tu propia instancia es la opción más fiable.
+582|Estos números vienen directamente de GitHub para tu cuenta. Las tarjetas de estadísticas de tu README las genera el proveedor de estadísticas y pueden diferir.
+583|Pensando…
+584|URL pública de esta app (contador de visitas e iconos autoalojados)
+585|Esta parte del editor no se pudo cargar. Revisa tu conexión e inténtalo de nuevo.
+586|Este enlace de preset no es válido.
+587|Esto elimina de este navegador el perfil guardado automáticamente, las tecnologías recientes y las preferencias, y recarga la página.
+588|Este servidor (autoalojado)
+589|Esos repositorios ya están en tus proyectos.
+590|Degradado según la hora
+591|Consejo: escribe tu usuario de GitHub en la barra superior y pulsa «Obtener perfil» para rellenar tus datos automáticamente. Todo funciona también de forma manual.
+592|Tono
+593|Herramientas
+594|Tarjeta de lenguajes principales
+595|Fondo transparente
+596|Trofeos
+597|Los trofeos necesitan tu usuario de GitHub. Introdúcelo en la barra superior.
+598|Trofeos por fila
+599|Filas de trofeos con temas, tamaños y filtro por trofeo.
+600|Animación de escritura
+601|Encabezados animados, citas de desarrolladores, chistes, contadores de visitas y más.
+602|Ingeniero/a UI/UX
+603|Deshacer
+604|Deshacer (Ctrl+Z)
+605|Desmarca trofeos para ocultarlos. El servicio no muestra los trofeos que aún no has conseguido.
+606|Máximo 20 secciones personalizadas.
+607|Subir README.md
+608|Subir un archivo README
+609|Usa un número menor para un diseño compacto.
+610|Usa una imagen que tengas derecho a compartir.
+611|Usar plantilla
+612|Usar este texto
+613|Usuario o URL
+614|Usa los datos del panel Perfil.
+615|Uso del editor
+616|Vertical
+617|Vista
+618|Violeta
+619|Visible
+620|Contador de visitas
+621|Contador de visitas
+622|Vista previa del contador de visitas
+623|Visitas
+624|Obtenemos tu perfil público de GitHub y rellenamos lo básico.
+625|Desarrollador/a Web3 / blockchain
+626|Bienvenido de nuevo: se restauró tu sesión anterior.
+627|Qué hace
+628|Dónde encontrarte. Los usuarios se convierten automáticamente en enlaces completos.
+629|Blanco
+630|Ancho (px)
+631|Escribe un párrafo breve o rellena al menos dos datos rápidos en Sobre mí.
+632|Escritura, charlas y comunidad, con enlaces al blog y un tono cercano.
+633|Tu acceso a GitHub se usa solo en este servidor, para estadísticas de contribuciones y perfiles guardados. Nunca se guarda en tu navegador.
+634|Tu navegador bloqueó la copia automática. El texto está seleccionado: pulsa Ctrl+C (⌘C en Mac).
+635|Tu navegador no puede abrir enlaces de preset comprimidos. Actualízalo.
+636|Tu enlace aparecerá aquí
+637|Tu nombre
+638|Tu nombre es lo primero que leen los visitantes.
+639|Tu nombre, titular e introducción: lo primero que ven los visitantes.
+640|Tus repositorios públicos
+641|Tu eslogan y las líneas adicionales se escriben con un SVG animado (Readme Typing SVG).
+642|Tus lenguajes principales ya están en el stack tecnológico.
+643|Tu trabajo se guarda automáticamente en este navegador. Exporta una copia para llevarlo a otro dispositivo o como respaldo.
+644|Tu trabajo se guarda solo en este navegador. No se sube nada salvo que obtengas datos públicos de GitHub.
+645|un panel de analítica autoalojado
+646|commits
+647|contribuciones
+648|días de racha actual
+649|días de racha más larga
+650|p. ej. 400 o 60%
+651|p. ej. 7C3AED
+652|p. ej. Framework interno
+653|p. ej. white
+654|seguidores
+655|siguiendo
+656|forks
+657|forks de otros
+658|issues
+659|herramientas open source para desarrolladores
+660|o
+661|repos propios
+662|profile-config.json descargado.
+663|repositorios públicos, sin forks
+664|pull requests
+665|repos en los que contribuyó
+666|repositorios
+667|revisiones
+668|estrellas
+669|usuario
+670|escribir mejor documentación
+671|© 2026 GitHub Profile Studio · Libre y de código abierto. Sin registro, sin rastreo.
+672|…o pega Markdown
+673|⚡ Dato curioso
+674|🌱 Actualmente estoy aprendiendo
+675|👑 Gratis para siempre
+676|👯 Busco colaborar en
+677|💬 Pregúntame sobre
+678|📫 Cómo contactarme
+679|🔭 Actualmente trabajo en
+680|😄 Pronombres
+681|🤝 Busco ayuda con
+682|Añade un eslogan
+683|Una línea sobre lo que haces, p. ej. «Backend Developer | Python & Go».
+684|Dale algo de texto a la animación de escritura
+685|Añade un eslogan o líneas adicionales; si no, la animación queda vacía.
+686|obligatorio
+687|Corrige el enlace de la imagen del banner
+688|Plantéate añadir una sección Sobre mí
+689|Unas líneas sobre ti hacen que el perfil se sienta personal.
+690|Los enlaces no válidos se omiten en el README.
+691|Muestra tu stack tecnológico
+692|Elige al menos tres tecnologías con las que trabajes.
+693|Recorta tu stack tecnológico
+694|Describe las imágenes para usuarios de lectores de pantalla, p. ej. ![Captura de mi app](…).
+695|Muchas imágenes
+696|Tu README es largo
+697|La mayoría de visitantes lee en diagonal. Plantéate recortar o mover detalles a secciones personalizadas.
+698|Añade más secciones
+699|Un encabezado solo se ve vacío: prueba Sobre mí, Stack tecnológico o Enlaces sociales.
+700|¡Todo listo, se ve genial!
+701|Este servidor (desactivado por el administrador)
+702|Conserva lo que ya tienes, rellena los campos vacíos y añade nuevos enlaces, tecnologías y secciones.
+703|No se encontró nada reconocible. Comprueba que pegaste Markdown y no el texto de la página renderizada.
+704|Aún no hay datos de lenguajes en los repositorios públicos.
+705|Cargando la información de repositorios…
+706|Cargando estadísticas de contribuciones…
+707|Introduce una etiqueta o un mensaje.
+708|No se pudo contactar con Shields.io: la vista previa local de arriba es una aproximación.
+709|Ningún repositorio coincide.
+710|No se encontraron repositorios públicos.
+711|Intentar de nuevo
+712|Las tecnologías que añadas aparecerán aquí.
+713|Sin resultados. Puedes añadirla como tecnología personalizada abajo.
+714|Aún no has seleccionado nada. Elige tecnologías del catálogo de abajo.
+715|Sección sin título
+716|Sección personalizada
+717|Debe ser una URL https://. Se usa el valor por defecto hasta que sea válida.
+718|Introduce una URL válida.
+719|Introduce una URL http(s) válida.
+720|Usa una URL de imagen https://.
+721|Usa una URL https://.
+722|Introduce un email válido.
+723|⚠ No válido: este enlace se omite
+724|Demasiadas solicitudes. Espera un momento.
+725|Falló la comprobación de seguridad. Recarga la página e inténtalo de nuevo.
+726|El servicio de IA no respondió. Inténtalo más tarde.
+727|Las sugerencias de IA alcanzaron el límite de hoy en este sitio. Inténtalo mañana.
+728|Alcanzaste el número máximo de perfiles guardados. Elimina uno primero.
+729|Inicia sesión con GitHub para usar las sugerencias de IA.
+730|Inicia sesión con GitHub para ver las estadísticas de contribuciones.
+731|Inicia sesión con GitHub para usar los perfiles guardados.
+732|Esta vez no hubo sugerencias: inténtalo de nuevo.
+733|Los datos de contribuciones de GitHub no están disponibles ahora mismo.
+734|Algo salió mal. Inténtalo de nuevo.
+735|Introduce un usuario de GitHub válido.
+736|Se alcanzó el límite de la API de GitHub. Inténtalo más tarde.
+737|Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.
+738|No se encontró el perfil guardado.
+739|No hay nada que guardar.
+740|Este perfil es demasiado grande para guardarlo.
+741|Los trofeos necesitan un usuario de GitHub: se han omitido del README.
+742|Sobrescribir con el perfil actual
+743|Abrir
+744|Actualizar
+745|La vista previa de tu README aparecerá aquí. Empieza introduciendo tu nombre o tu usuario de GitHub.
+746|La vista previa de tu README aparecerá aquí.
+747|Esta imagen no se pudo cargar en la vista previa. Puede que sí funcione en GitHub.
+748|Shields.io:
+749|Insignia tal como la genera Shields.io
+750|Borrar todo
+751|README de perfil de GitHub perfecto
+P0|{n} líneas · {b} bytes
+P1|{n} visibles · {m} en el catálogo
+P2|{n} pendientes
+P3|{n} repo
+P4|{n} repos
+P5|Incluir {x}
+P6|Corregir: {x}
+P7|Eliminar {x}
+P8|Quitar {x}
+P9|Subir {x}
+P10|Bajar {x}
+P11|¿Eliminar «{x}»? Puedes deshacerlo.
+P12|«{x}» añadida: reordénala en Secciones.
+P13|{x} añadido.
+P14|Plantilla aplicada: {x}
+P15|¡Sorpresa! Plantilla aplicada: {x}
+P16|Cargado @{u}: se rellenaron {n} campos vacíos.
+P17|Cargado @{u}: se rellenó {n} campo vacío.
+P18|Cargado @{u}. Se conservaron tus campos.
+P19|Se cargó el README de {x}.
+P20|Sesión iniciada como @{u}.
+P21|Sesión iniciada como @{u}
+P22|Cuenta: @{u}
+P23|Guardado «{x}».
+P24|Abierto «{x}».
+P25|{n} de {m} usados.
+P26|Guardado {d}
+P27|Tus enlaces ({n})
+P28|Proyectos seleccionados ({n})
+P29|Tus insignias ({n})
+P30|2. Revisa lo encontrado en {x}
+P31|Elige una de las {n} plantillas iniciales. Cambian el orden de secciones, los títulos y los estilos; tus textos, enlaces y stack se conservan.
+P32|Buscar entre {n} tecnologías…
+P33|Buscar entre {n} repositorios…
+P34|Cargando repositorios de @{u}…
+P35|Usando el usuario de GitHub @{u} para estadísticas y enlaces. Pulsa «Obtener perfil» en la barra superior para rellenar los campos vacíos con tu perfil público.
+P36|desde {y}
+P37|Corrige {n} enlace social no válido
+P38|Corrige {n} enlaces sociales no válidos
+P39|Añade texto alternativo a {n} imagen
+P40|Añade texto alternativo a {n} imágenes
+P41|«{x}» está vacía
+P42|{n} tecnologías son muchas: entre 10 y 25 es más fácil de leer.
+P43|{n} imágenes pueden hacer que tu perfil cargue lento: considera iconos o menos insignias.
+P44|✓ {n} hechas: {x}
+P45|Incluye {n} contribuciones privadas (solo recuentos).
+P46|Se añadió {x} al stack tecnológico.
+P47|Se añadió {n} proyecto.
+P48|Se añadieron {n} proyectos.
+P49|Alguien compartió contigo el diseño de su README: {x}. Solo cambian el diseño y los estilos: tu nombre, textos y enlaces se conservan, y puedes deshacerlo.
+P50|Usar también su stack tecnológico ({n} tecnologías)
+P51|Vista previa de la insignia: {x}
+P52|Distribución de lenguajes: {x}
+P53|Mostrar {x}
+P54|Usuario o URL de {x}
+P55|{app} {v} · El contenido de tu README nunca sale de este navegador.
+P56|© {y} {app} · Libre y de código abierto. Sin registro, sin rastreo.
+P57|Puedes seleccionar hasta {n} tecnologías.
+P58|Hasta {n} proyectos.
+P59|@{u} · últimos 12 meses
+P60|No se encontró un README de perfil. GitHub solo lo muestra desde un repositorio público llamado «{x}».
+P61|✓ {n} hechas:

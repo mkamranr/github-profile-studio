@@ -69,7 +69,7 @@ final class Security
         $host  = (string) ($_SERVER['HTTP_HOST'] ?? 'localhost');
         $host  = preg_match('/^[A-Za-z0-9.\-]+(:\d+)?$/', $host) ? $host : 'localhost';
         $dir   = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
-        $dir   = preg_replace('#/api$#', '', $dir) ?? '';
+        $dir   = preg_replace('#/(api|auth|admin)$#', '', $dir) ?? '';
         return ($https ? 'https' : 'http') . '://' . $host . $dir;
     }
 }

@@ -2,6 +2,7 @@
 import { h, panelHead, card, textInput, button, toast, confirmDialog, collapsible, sectionBar } from '../components.js';
 import { DEFAULT_PROVIDERS, defaultState, sanitizeState, SCHEMA_VERSION } from '../state-defaults.js';
 import { safeUrl } from '../markdown/markdown-utils.js';
+import { savedProfilesCard } from '../account.js';
 
 const PROVIDER_LABELS = {
   stats: 'Stats card', langs: 'Top languages card', pin: 'Repository pin card', streak: 'Streak stats',
@@ -17,6 +18,9 @@ export function render(root, app) {
 
   root.append(card('Footer', sectionBar(store, 'footer', { heading: false }),
     textInput(store, 'footer.text', { label: 'Footer text', maxlength: 160, placeholder: 'Thanks for visiting!' })));
+
+  const saved = savedProfilesCard(app);
+  if (saved) root.append(saved);
 
   /* Backup */
   const file = h('input', { type: 'file', accept: '.json,application/json', class: 'sr-only', 'aria-label': 'Import configuration file' });

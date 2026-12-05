@@ -47,6 +47,9 @@ export function applyTemplate(state, tpl, catalogItems = []) {
   // Starter content only where the user has nothing yet.
   const starter = tpl.starter || {};
   if (!s.profile.tagline && starter.tagline) s.profile.tagline = starter.tagline;
+  if (!s.badges.items.length && Array.isArray(starter.badges)) {
+    s.badges.items = starter.badges.slice(0, 5).map(b => ({ uid: Math.random().toString(36).slice(2, 9), label: String(b.label || ''), message: String(b.message || ''), color: String(b.color || ''), labelColor: '', style: String(b.style || 'flat'), logo: String(b.logo || ''), logoColor: '', link: '', customUrl: '' }));
+  }
   if (!s.tech.items.length && Array.isArray(starter.tech) && catalogItems.length) {
     const byId = new Map(catalogItems.map(i => [i.id, i]));
     s.tech.items = starter.tech.map(id => byId.get(id)).filter(Boolean).map(techRecord);

@@ -13,6 +13,13 @@ export function currentTheme() {
 }
 
 function init() {
+  // Language switcher: remember the choice (cookie for the server, storage for the client) and reload.
+  document.querySelectorAll('[data-lang-switch]').forEach(sel => sel.addEventListener('change', () => {
+    const v = sel.value;
+    if (!/^[a-z]{2}(-[A-Z]{2})?$/.test(v)) return;
+    document.cookie = `gps_lang=${v}; path=/; max-age=31536000; SameSite=Lax`;
+    location.reload();
+  }));
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-theme-toggle]');
     if (t) setTheme(currentTheme() === 'dark' ? 'light' : 'dark');
@@ -22,6 +29,14 @@ function init() {
       const open = nav.classList.toggle('open');
       n.setAttribute('aria-expanded', String(open));
     }
+  });
+  // Gallery "Surprise me": pick a fresh random template on every click (works without JS too).
+  const rnd = document.querySelector('[data-random-template]');
+  if (rnd) rnd.addEventListener('click', e => {
+    const ids = [...document.querySelectorAll('[data-template-id]')].map(el => el.dataset.templateId);
+    if (!ids.length) return;
+    e.preventDefault();
+    location.href = rnd.href.replace(/template=[^&]*/, 'template=' + encodeURIComponent(ids[Math.floor(Math.random() * ids.length)]));
   });
   // CSP forbids inline style attributes, so accents arrive as data attributes.
   document.querySelectorAll('[data-accent]').forEach(el => {

@@ -57,7 +57,7 @@ function page_header(array $o = []): void
     $css = array_merge(['assets/css/app.css'], $o['css'] ?? [], ['assets/css/responsive.css']);
     ?>
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="<?= e(App\I18n::current()) ?>" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -78,7 +78,7 @@ function page_header(array $o = []): void
 <?php if (empty($o['editor'])): ?>
 <header class="site-header">
   <div class="container inner">
-    <a class="brand" href="<?= e(url('')) ?>">
+    <a class="brand" href="<?= e(url('')) ?>" aria-label="<?= e($app) ?>">
       <img src="<?= e(asset('assets/images/logo.svg')) ?>" alt="" width="34" height="34">
       <span><?= e($app) ?><small>GitHub Profile README Generator</small></span>
     </a>
@@ -90,11 +90,38 @@ function page_header(array $o = []): void
     </nav>
     <div class="header-actions">
       <a class="btn btn-ghost btn-sm gh-star" href="<?= e(Config::get('app.repo_url')) ?>" rel="noopener" target="_blank"><?= icon('github', 'icon icon-sm') ?> GitHub</a>
+      <?php language_switcher(); ?>
       <?php theme_toggle(); ?>
     </div>
   </div>
 </header>
 <?php endif;
+}
+
+function language_switcher(): void
+{
+    $langs = App\I18n::languages();
+    if (count($langs) < 2) {
+        return;
+    }
+    $cur = App\I18n::current();
+    echo '<label class="sr-only" for="lang-switch">Language</label>';
+    echo '<select id="lang-switch" class="lang-switch" data-lang-switch data-no-i18n title="Language">';
+    foreach ($langs as $code => $name) {
+        echo '<option value="' . e($code) . '"' . ($code === $cur ? ' selected' : '') . '>' . e($name) . '</option>';
+    }
+    echo '</select>';
+}
+
+/** Dictionary + translator; call right before the closing </body>. */
+function i18n_scripts(): void
+{
+    $json = App\I18n::dictionaryJson();
+    if ($json === '') {
+        return;
+    }
+    echo '<script type="application/json" id="gps-i18n">' . $json . '</script>' . "\n";
+    echo '<script src="' . e(asset('assets/js/i18n.js')) . '"></script>' . "\n";
 }
 
 function theme_toggle(): void
@@ -123,6 +150,7 @@ function page_footer(array $scripts = ['assets/js/app.js']): void
   </div>
 </footer>
 <div class="toast-stack" id="toasts" role="status" aria-live="polite"></div>
+<?php i18n_scripts(); ?>
 <?php foreach ($scripts as $s): ?>
 <script type="module" src="<?= e(asset($s)) ?>"></script>
 <?php endforeach; ?>

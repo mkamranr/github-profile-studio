@@ -46,6 +46,32 @@ final class GitHubService
     }
 
     /**
+     * The user's profile README (repository named like the user), as Markdown.
+     * @return array{markdown: string, size: int, url: string, cache: string}
+     */
+    public function profileReadme(string $username): array
+    {
+        $ttl = (int) Config::get('github.cache_ttl.profile', 900);
+        $u = rawurlencode($username);
+        try {
+            $raw = $this->request("/repos/$u/$u/readme", 'github/readme', $username, $ttl);
+        } catch (GitHubException $e) {
+            if ($e->errorCode === 'not_found') {
+                throw new GitHubException('not_found', "No profile README found. GitHub shows one only from a public repository named \"$username\".", 404);
+            }
+            throw $e;
+        }
+        $body = $raw['body'];
+        $content = (string) ($body['content'] ?? '');
+        $md = ($body['encoding'] ?? '') === 'base64' ? base64_decode(str_replace(["\n", "\r"], '', $content), true) : $content;
+        if (!is_string($md)) {
+            throw new GitHubException('unavailable', 'GitHub returned an unreadable README.', 502);
+        }
+        $md = mb_substr($md, 0, 200 * 1024);
+        return ['markdown' => $md, 'size' => strlen($md), 'url' => (string) ($body['html_url'] ?? ''), 'cache' => $raw['cache']];
+    }
+
+    /**
      * Aggregates simple numbers from public repositories (up to 300 repos).
      * These are NOT the same as GitHub's contribution statistics: private work,
      * commits and contributions to other people's repositories are not visible here.

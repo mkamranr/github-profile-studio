@@ -10,6 +10,9 @@ import { createPreview } from './preview.js';
 import { h, icon, toast, modal, debounce, setSprite } from './components.js';
 import { fetchProfile, fetchRepositories, applyProfile, normalizeUsername } from './github.js';
 import { applyTemplate } from './template-engine.js';
+import { runChecklist } from './checklist.js';
+import { decodePreset, applyPreset, describePreset } from './presets.js';
+import { initAccount } from './account.js';
 import { currentTheme } from './app.js';
 
 const config = JSON.parse(document.getElementById('gps-config').textContent);
@@ -18,6 +21,7 @@ setSprite(config.sprite);
 const PANELS = {
   profile: () => import('./panels/profile.js'),
   templates: () => import('./panels/templates.js'),
+  import: () => import('./panels/import.js'),
   layout: () => import('./panels/layout.js'),
   about: () => import('./panels/about.js'),
   tech: () => import('./panels/tech.js'),
@@ -109,10 +113,38 @@ let lastMarkdown = '';
 function update() {
   const { markdown, warnings } = generateReadme(app.store.state, app.runtime);
   lastMarkdown = markdown;
-  preview.render(markdown, warnings);
+  preview.render(markdown, []); // warnings are shown as checklist items instead
+  renderChecklist(runChecklist(app.store.state, { platforms: app.runtime.platforms, warnings, markdown }));
   updateChrome();
 }
 const updateSoon = debounce(update, 120);
+
+/* ---------- Profile checklist (top of the preview) ---------- */
+const ck = { box: document.getElementById('pv-checklist'), score: document.getElementById('ck-score'), sub: document.getElementById('ck-sub'), list: document.getElementById('ck-list') };
+let lastChecklist = '';
+function renderChecklist({ items, score }) {
+  const key = JSON.stringify(items.map(i => [i.id, i.ok, i.title]));
+  if (key === lastChecklist) return;
+  lastChecklist = key;
+  ck.box.hidden = false;
+  const todo = items.filter(i => !i.ok && i.level !== 'tip');
+  const tips = items.filter(i => !i.ok && i.level === 'tip');
+  ck.score.textContent = `${score.done}/${score.total}`;
+  ck.score.className = 'ck-score' + (todo.some(i => i.level === 'required') ? ' bad' : todo.length ? ' warn' : ' good');
+  ck.sub.textContent = todo.length ? `${todo.length} to do` : 'All set — looking good!';
+  const row = (i, kind) => h('li', { class: `ck-item ${kind}` },
+    icon(i.ok ? 'check' : kind === 'tip' ? 'info' : 'circle-alert', 'icon icon-sm'),
+    h('div', { class: 'ck-text' }, h('strong', { text: i.title }), i.hint ? h('span', { text: i.hint }) : null,
+      i.level === 'required' && !i.ok ? h('span', { class: 'ck-tag', text: 'Important' }) : null),
+    !i.ok && i.panel ? h('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Fix', 'aria-label': `Fix: ${i.title}`, on: { click: () => { app.nav(i.panel); if (window.matchMedia('(max-width: 760px)').matches) setMobileView('edit'); } } }) : null);
+  const done = items.filter(i => i.ok);
+  ck.list.replaceChildren(
+    ...todo.sort((a, b) => (a.level === 'required' ? -1 : 0) - (b.level === 'required' ? -1 : 0)).map(i => row(i, i.level)),
+    ...tips.map(i => row(i, 'tip')),
+    // Each title is its own element so translations apply to it.
+    done.length ? h('li', { class: 'ck-done muted' }, h('span', { text: `✓ ${done.length} done:` }), ' ',
+      ...done.flatMap((i, n) => [n ? ', ' : '', h('span', { text: i.title })])) : null);
+}
 
 function updateChrome() {
   document.getElementById('btn-undo').disabled = !app.store.canUndo;
@@ -325,6 +357,7 @@ new ResizeObserver(syncTopbar).observe(topbar);
 /* ---------- Boot ---------- */
 
 async function boot() {
+  initAccount(app);
   try {
     const p = await app.load('social-platforms');
     app.runtime.platforms = {
@@ -336,12 +369,24 @@ async function boot() {
   }
 
   const params = new URLSearchParams(location.search);
+  const presetCode = params.get('preset');
+  if (presetCode) {
+    params.delete('preset');
+    history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
+    if (!app.store.restored) {
+      await app.applyTemplateById(app.store.state.templateId).catch(() => null);
+      app.store.undoStack.length = 0;
+    }
+    openSharedPreset(presetCode);
+  }
   const tplId = params.get('template');
   if (tplId && /^[a-z0-9-]{1,60}$/.test(tplId)) {
     const tpl = await app.applyTemplateById(tplId).catch(() => null);
     if (tpl) toast(`Template applied: ${tpl.name}`, 'success', { action: { label: 'Undo', fn: () => app.store.undo() } });
     params.delete('template');
     history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
+  } else if (presetCode) {
+    // handled above
   } else if (!app.store.restored) {
     // First visit: start from the default template so the preview is never empty.
     await app.applyTemplateById(app.store.state.templateId).catch(() => null);
@@ -352,6 +397,32 @@ async function boot() {
 
   update();
   openPanel(location.hash.slice(1) || 'profile');
+}
+
+async function openSharedPreset(code) {
+  let preset;
+  try {
+    preset = await decodePreset(code);
+  } catch (e) {
+    toast(e.message || 'This preset link is not valid.', 'error', { timeout: 6000 });
+    return;
+  }
+  const techCount = Array.isArray(preset.tech?.items) ? preset.tech.items.length : 0;
+  const useTech = h('input', { type: 'checkbox', checked: techCount > 0 && !app.store.state.tech.items.length });
+  modal({
+    title: 'Apply a shared layout?',
+    body: h('div', { class: 'stack' },
+      h('p', { class: 'muted', text: 'Someone shared their README design with you: ' + describePreset(preset) + '. Only layout and styles change — your own name, text and links are kept, and you can undo this.' }),
+      techCount ? h('label', { class: 'check' }, useTech, `Also use their tech stack (${techCount} technologies)`) : null),
+    actions: [
+      { label: 'Not now' },
+      { label: 'Apply layout', primary: true, fn: async () => {
+        const catalog = useTech.checked ? (await app.load('technologies').catch(() => ({ items: [] }))).items : [];
+        app.store.replace(applyPreset(app.store.state, preset, { catalog, useTech: useTech.checked }));
+        toast('Shared layout applied.', 'success', { action: { label: 'Undo', fn: () => app.store.undo() } });
+      } },
+    ],
+  });
 }
 
 boot();

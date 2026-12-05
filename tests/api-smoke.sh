@@ -21,5 +21,11 @@ t "icon serves svg"              '[[ $(code "$B/api/icon.php?slug=python&color=3
 t "pages send CSP"               'curl -s -D - -o /dev/null $B/editor.php | grep -qi "content-security-policy: default-src .self."'
 t "admin hidden when disabled"   '[[ $(code "$B/admin/login.php") == 404 || $(curl -s "$B/admin/login.php" | grep -c "Sign in\|Set up") -ge 1 ]]'
 t "admin storage not public"     '[[ $(code "$B/storage/admin/settings.json") != 200 ]]'
+t "optional: sign-in off by default"  '[[ $(code "$B/auth/github.php") == 404 ]]'
+t "optional: profiles off by default"  '[[ $(code "$B/api/profiles.php") == 404 ]]'
+t "optional: AI off by default"        '[[ $(code -X POST "$B/api/ai-suggest.php") == 404 ]]'
+t "optional: no cookies by default"    '! curl -s -D - -o /dev/null "$B/api/me.php" | grep -qi set-cookie'
+t "README endpoint validates input"    '[[ $(code "$B/api/github-readme.php?username=../x") == 422 ]]'
+t "translations served"                '[[ $(code "$B/data/i18n/es.json") == 200 ]]'
 t "data catalog served"          '[[ $(code "$B/data/technologies.json") == 200 ]]'
 echo "$pass passed, $fail failed"; [[ $fail == 0 ]]

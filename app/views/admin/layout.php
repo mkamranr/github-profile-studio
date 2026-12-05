@@ -49,7 +49,7 @@ function bytes(int $b): string
 <body class="admin-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="ad-topbar">
-  <a class="brand" href="<?= e(url('')) ?>">
+  <a class="brand" href="<?= e(url('')) ?>" aria-label="<?= e(Config::get('app.name')) ?>">
     <img src="<?= e(asset('assets/images/logo.svg')) ?>" alt="" width="30" height="30">
     <span><?= e(Config::get('app.name')) ?><small>Admin</small></span>
   </a>

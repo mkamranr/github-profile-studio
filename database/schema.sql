@@ -22,3 +22,16 @@ CREATE TABLE IF NOT EXISTS visitor_events (
     UNIQUE KEY uq_visitor_events_daily (username, visit_date, visitor_hash),
     KEY idx_visitor_events_user_date (username, visit_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Optional: cloud-saved profiles (config 'accounts.driver' = 'mysql').
+CREATE TABLE IF NOT EXISTS saved_profiles (
+    id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    public_id   CHAR(16)        NOT NULL,
+    github_id   BIGINT UNSIGNED NOT NULL,
+    name        VARCHAR(80)     NOT NULL,
+    state       MEDIUMTEXT      NOT NULL,
+    created_at  DATETIME        NOT NULL,
+    updated_at  DATETIME        NOT NULL,
+    UNIQUE KEY uq_saved_profiles_public (public_id),
+    KEY idx_saved_profiles_user (github_id, updated_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

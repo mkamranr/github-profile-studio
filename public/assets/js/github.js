@@ -154,3 +154,23 @@ export const LANGUAGE_ALIASES = {
   'f#': 'fsharp', 'powershell': 'powershell', 'vim script': 'vim', 'tex': 'latex', 'svelte': 'svelte', 'astro': 'astro',
   'jsonnet': '', 'makefile': '',
 };
+
+/** The user's current profile README (Markdown). Proxy first, then GitHub directly. */
+export async function fetchProfileReadme(username, apiBase) {
+  const u = normalizeUsername(username);
+  if (!validGithubUsername(u)) throw new GitHubError('invalid_username', MESSAGES.invalid_username);
+  const p = await viaProxy(apiBase, 'github-readme.php', { username: u }).catch(err => {
+    if (err.code === 'not_found') throw new GitHubError('not_found', `No profile README found. GitHub shows one only from a public repository named "${u}".`);
+    throw err;
+  });
+  if (!p.fallback) return p.data.markdown;
+  let res;
+  try {
+    res = await fetch(`https://api.github.com/repos/${encodeURIComponent(u)}/${encodeURIComponent(u)}/readme`, { headers: { Accept: 'application/vnd.github.raw' } });
+  } catch {
+    throw new GitHubError('network', MESSAGES.network);
+  }
+  if (res.status === 404) throw new GitHubError('not_found', `No profile README found. GitHub shows one only from a public repository named "${u}".`);
+  if (!res.ok) throw new GitHubError(res.status === 403 ? 'rate_limited' : 'unavailable', res.status === 403 ? MESSAGES.rate_limited : MESSAGES.unavailable);
+  return (await res.text()).slice(0, 200 * 1024);
+}

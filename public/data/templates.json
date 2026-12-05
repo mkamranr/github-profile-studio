@@ -2,155 +2,1485 @@
   "version": 1,
   "templates": [
     {
-      "id": "minimal-developer", "name": "Minimal Developer", "accent": "#8B949E",
+      "id": "minimal-developer",
+      "name": "Minimal Developer",
+      "accent": "#8B949E",
       "description": "Short intro, a compact stack and your links. Nothing more.",
-      "sections": ["header", "about", "tech_stack", "social"],
-      "header": { "style": "left", "greeting": "Hi, I'm" }, "align": "left", "dividers": false,
-      "headings": { "about": "About", "tech_stack": "Stack", "social": "Elsewhere" },
-      "tech": { "style": "names", "badgeStyle": "flat" }, "social": { "style": "text", "badgeStyle": "flat" },
-      "stats": { "theme": "default", "layout": "stacked", "showStats": false, "showLangs": false, "showStreak": false, "showActivity": false, "hideBorder": true },
-      "starter": { "tagline": "Software developer", "tech": ["javascript", "python", "git"] }
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "social"
+      ],
+      "header": {
+        "style": "left",
+        "greeting": "Hi, I'm"
+      },
+      "align": "left",
+      "dividers": false,
+      "headings": {
+        "about": "About",
+        "tech_stack": "Stack",
+        "social": "Elsewhere"
+      },
+      "tech": {
+        "style": "names",
+        "badgeStyle": "flat"
+      },
+      "social": {
+        "style": "text",
+        "badgeStyle": "flat"
+      },
+      "stats": {
+        "theme": "default",
+        "layout": "stacked",
+        "showStats": false,
+        "showLangs": false,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Software developer",
+        "tech": [
+          "javascript",
+          "python",
+          "git"
+        ]
+      }
     },
     {
-      "id": "professional-engineer", "name": "Professional Software Engineer", "accent": "#2F81F7",
+      "id": "professional-engineer",
+      "name": "Professional Software Engineer",
+      "accent": "#2F81F7",
       "description": "Polished, recruiter-friendly layout with stats and a project showcase.",
-      "sections": ["header", "social", "about", "tech_stack", "projects", "github_stats", "visitor_counter"],
-      "header": { "style": "centered", "greeting": "Hi there, I'm" }, "align": "center", "dividers": true,
-      "headings": { "about": "💼 About Me", "tech_stack": "🧰 Technical Skills", "projects": "📌 Featured Projects", "github_stats": "📊 GitHub Insights", "social": "🤝 Connect" },
-      "tech": { "style": "badges", "badgeStyle": "flat-square" }, "social": { "style": "badges", "badgeStyle": "flat-square" },
-      "stats": { "theme": "github_dark", "layout": "side-by-side", "showStats": true, "showLangs": true, "showStreak": true, "showActivity": false, "hideBorder": true },
-      "starter": { "tagline": "Software Engineer | Building reliable, scalable systems", "tech": ["java", "typescript", "springboot", "react", "postgresql", "docker", "aws", "git"] }
+      "sections": [
+        "header",
+        "social",
+        "about",
+        "tech_stack",
+        "projects",
+        "github_stats",
+        "visitor_counter"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hi there, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "💼 About Me",
+        "tech_stack": "🧰 Technical Skills",
+        "projects": "📌 Featured Projects",
+        "github_stats": "📊 GitHub Insights",
+        "social": "🤝 Connect"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "flat-square"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "flat-square"
+      },
+      "stats": {
+        "theme": "github_dark",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": true,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Software Engineer | Building reliable, scalable systems",
+        "tech": [
+          "java",
+          "typescript",
+          "springboot",
+          "react",
+          "postgresql",
+          "docker",
+          "aws",
+          "git"
+        ]
+      }
     },
     {
-      "id": "ai-ml-engineer", "name": "AI/ML Engineer", "accent": "#A371F7",
+      "id": "ai-ml-engineer",
+      "name": "AI/ML Engineer",
+      "accent": "#A371F7",
       "description": "Professional AI and machine learning profile with model tooling up front.",
-      "sections": ["header", "about", "tech_stack", "github_stats", "projects", "social"],
-      "header": { "style": "typing", "greeting": "Hi 👋, I'm" }, "align": "center", "dividers": true,
-      "headings": { "about": "🧠 About Me", "tech_stack": "🤖 AI & ML Toolkit", "github_stats": "📈 GitHub Stats", "projects": "🔬 Research & Projects", "social": "🌐 Find Me Online" },
-      "tech": { "style": "icons", "badgeStyle": "for-the-badge" }, "social": { "style": "badges", "badgeStyle": "for-the-badge" },
-      "stats": { "theme": "tokyonight", "layout": "side-by-side", "showStats": true, "showLangs": true, "showStreak": true, "showActivity": false, "hideBorder": true },
-      "starter": { "tagline": "AI Engineer | Machine Learning | LLM Applications", "tech": ["python", "pytorch", "tensorflow", "huggingface", "langchain", "scikitlearn", "numpy", "pandas", "jupyter", "docker", "fastapi"] }
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "github_stats",
+        "projects",
+        "social"
+      ],
+      "header": {
+        "style": "typing",
+        "greeting": "Hi 👋, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "🧠 About Me",
+        "tech_stack": "🤖 AI & ML Toolkit",
+        "github_stats": "📈 GitHub Stats",
+        "projects": "🔬 Research & Projects",
+        "social": "🌐 Find Me Online"
+      },
+      "tech": {
+        "style": "icons",
+        "badgeStyle": "for-the-badge"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "tokyonight",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": true,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "AI Engineer | Machine Learning | LLM Applications",
+        "tech": [
+          "python",
+          "pytorch",
+          "tensorflow",
+          "huggingface",
+          "langchain",
+          "scikitlearn",
+          "numpy",
+          "pandas",
+          "jupyter",
+          "docker",
+          "fastapi"
+        ]
+      }
     },
     {
-      "id": "full-stack", "name": "Full Stack Developer", "accent": "#3FB950",
+      "id": "full-stack",
+      "name": "Full Stack Developer",
+      "accent": "#3FB950",
       "description": "Frontend, backend and infrastructure — the whole picture, grouped by layer.",
-      "sections": ["header", "about", "tech_stack", "github_stats", "trophies", "social", "visitor_counter"],
-      "header": { "style": "banner", "greeting": "Hey, I'm" }, "align": "center", "dividers": true,
-      "headings": { "about": "🚀 About Me", "tech_stack": "🛠️ Tech Stack", "github_stats": "📊 GitHub Stats", "trophies": "🏆 Trophies", "social": "📫 Let's Connect" },
-      "tech": { "style": "badges", "badgeStyle": "for-the-badge", "group": true }, "social": { "style": "badges", "badgeStyle": "for-the-badge" },
-      "stats": { "theme": "radical", "layout": "side-by-side", "showStats": true, "showLangs": true, "showStreak": true, "showActivity": false, "hideBorder": true },
-      "starter": { "tagline": "Full Stack Developer | Shipping end-to-end", "tech": ["typescript", "react", "nextdotjs", "tailwindcss", "nodedotjs", "express", "postgresql", "mongodb", "docker", "vercel"] }
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "github_stats",
+        "trophies",
+        "social",
+        "visitor_counter"
+      ],
+      "header": {
+        "style": "banner",
+        "greeting": "Hey, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "🚀 About Me",
+        "tech_stack": "🛠️ Tech Stack",
+        "github_stats": "📊 GitHub Stats",
+        "trophies": "🏆 Trophies",
+        "social": "📫 Let's Connect"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge",
+        "group": true
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "radical",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": true,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Full Stack Developer | Shipping end-to-end",
+        "tech": [
+          "typescript",
+          "react",
+          "nextdotjs",
+          "tailwindcss",
+          "nodedotjs",
+          "express",
+          "postgresql",
+          "mongodb",
+          "docker",
+          "vercel"
+        ]
+      }
     },
     {
-      "id": "backend", "name": "Backend Developer", "accent": "#D29922",
+      "id": "backend",
+      "name": "Backend Developer",
+      "accent": "#D29922",
       "description": "APIs, data and services, with languages and databases front and centre.",
-      "sections": ["header", "about", "tech_stack", "github_stats", "projects", "social"],
-      "header": { "style": "centered", "greeting": "Hello, I'm" }, "align": "center", "dividers": true,
-      "headings": { "about": "⚙️ About Me", "tech_stack": "🗄️ Backend Toolbox", "github_stats": "📊 Stats", "projects": "🔧 Projects", "social": "📬 Contact" },
-      "tech": { "style": "badges", "badgeStyle": "flat", "group": true }, "social": { "style": "badges", "badgeStyle": "flat" },
-      "stats": { "theme": "dark", "layout": "side-by-side", "showStats": true, "showLangs": true, "showStreak": false, "showActivity": false, "hideBorder": false },
-      "starter": { "tagline": "Backend Developer | APIs, databases & distributed systems", "tech": ["go", "python", "php", "laravel", "fastapi", "postgresql", "redis", "rabbitmq", "docker", "nginx"] }
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "github_stats",
+        "projects",
+        "social"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hello, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "⚙️ About Me",
+        "tech_stack": "🗄️ Backend Toolbox",
+        "github_stats": "📊 Stats",
+        "projects": "🔧 Projects",
+        "social": "📬 Contact"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "flat",
+        "group": true
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "flat"
+      },
+      "stats": {
+        "theme": "dark",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": false
+      },
+      "starter": {
+        "tagline": "Backend Developer | APIs, databases & distributed systems",
+        "tech": [
+          "go",
+          "python",
+          "php",
+          "laravel",
+          "fastapi",
+          "postgresql",
+          "redis",
+          "rabbitmq",
+          "docker",
+          "nginx"
+        ]
+      }
     },
     {
-      "id": "frontend", "name": "Frontend Developer", "accent": "#DB61A2",
+      "id": "frontend",
+      "name": "Frontend Developer",
+      "accent": "#DB61A2",
       "description": "Colourful and visual, with icon-based stack and an animated header.",
-      "sections": ["header", "about", "tech_stack", "projects", "github_stats", "social", "fun"],
-      "header": { "style": "typing", "greeting": "Hi 👋, I'm" }, "align": "center", "dividers": false,
-      "headings": { "about": "✨ About Me", "tech_stack": "🎨 Frontend Toolkit", "projects": "🖥️ Things I've Built", "github_stats": "📊 Stats", "social": "💬 Say Hi", "fun": "😄 Just for Fun" },
-      "tech": { "style": "icons", "badgeStyle": "for-the-badge" }, "social": { "style": "icons", "badgeStyle": "for-the-badge" },
-      "stats": { "theme": "synthwave", "layout": "side-by-side", "showStats": true, "showLangs": true, "showStreak": false, "showActivity": false, "hideBorder": true },
-      "starter": { "tagline": "Frontend Developer | UI engineering & design systems", "tech": ["html5", "css", "javascript", "typescript", "react", "vuedotjs", "tailwindcss", "sass", "vite", "figma"] }
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "projects",
+        "github_stats",
+        "social",
+        "fun"
+      ],
+      "header": {
+        "style": "typing",
+        "greeting": "Hi 👋, I'm"
+      },
+      "align": "center",
+      "dividers": false,
+      "headings": {
+        "about": "✨ About Me",
+        "tech_stack": "🎨 Frontend Toolkit",
+        "projects": "🖥️ Things I've Built",
+        "github_stats": "📊 Stats",
+        "social": "💬 Say Hi",
+        "fun": "😄 Just for Fun"
+      },
+      "tech": {
+        "style": "icons",
+        "badgeStyle": "for-the-badge"
+      },
+      "social": {
+        "style": "icons",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "synthwave",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Frontend Developer | UI engineering & design systems",
+        "tech": [
+          "html5",
+          "css",
+          "javascript",
+          "typescript",
+          "react",
+          "vuedotjs",
+          "tailwindcss",
+          "sass",
+          "vite",
+          "figma"
+        ]
+      }
     },
     {
-      "id": "devops", "name": "DevOps Engineer", "accent": "#1F6FEB",
+      "id": "devops",
+      "name": "DevOps Engineer",
+      "accent": "#1F6FEB",
       "description": "Cloud, CI/CD and observability, with an activity graph to show momentum.",
-      "sections": ["header", "about", "tech_stack", "github_stats", "social", "visitor_counter"],
-      "header": { "style": "centered", "greeting": "Hi, I'm" }, "align": "center", "dividers": true,
-      "headings": { "about": "☁️ About Me", "tech_stack": "🔁 Cloud & DevOps", "github_stats": "📈 Activity", "social": "🔗 Links" },
-      "tech": { "style": "badges", "badgeStyle": "for-the-badge", "group": true }, "social": { "style": "badges", "badgeStyle": "for-the-badge" },
-      "stats": { "theme": "github_dark", "layout": "stacked", "showStats": true, "showLangs": false, "showStreak": true, "showActivity": true, "hideBorder": true },
-      "starter": { "tagline": "DevOps Engineer | Automating everything", "tech": ["linux", "docker", "kubernetes", "terraform", "ansible", "githubactions", "aws", "prometheus", "grafana", "gnubash"] }
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "github_stats",
+        "social",
+        "visitor_counter"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hi, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "☁️ About Me",
+        "tech_stack": "🔁 Cloud & DevOps",
+        "github_stats": "📈 Activity",
+        "social": "🔗 Links"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge",
+        "group": true
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "github_dark",
+        "layout": "stacked",
+        "showStats": true,
+        "showLangs": false,
+        "showStreak": true,
+        "showActivity": true,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "DevOps Engineer | Automating everything",
+        "tech": [
+          "linux",
+          "docker",
+          "kubernetes",
+          "terraform",
+          "ansible",
+          "githubactions",
+          "aws",
+          "prometheus",
+          "grafana",
+          "gnubash"
+        ]
+      }
     },
     {
-      "id": "data-scientist", "name": "Data Scientist", "accent": "#F0883E",
+      "id": "data-scientist",
+      "name": "Data Scientist",
+      "accent": "#F0883E",
       "description": "Analysis, notebooks and visualisation, with publications-ready custom sections.",
-      "sections": ["header", "about", "tech_stack", "projects", "github_stats", "social"],
-      "header": { "style": "centered", "greeting": "Hi 👋, I'm" }, "align": "center", "dividers": true,
-      "headings": { "about": "📊 About Me", "tech_stack": "🧪 Data Toolkit", "projects": "📁 Notebooks & Projects", "github_stats": "📈 Stats", "social": "🌐 Connect" },
-      "tech": { "style": "badges", "badgeStyle": "flat-square" }, "social": { "style": "badges", "badgeStyle": "flat-square" },
-      "stats": { "theme": "gruvbox", "layout": "side-by-side", "showStats": true, "showLangs": true, "showStreak": false, "showActivity": false, "hideBorder": true },
-      "starter": { "tagline": "Data Scientist | Turning data into decisions", "tech": ["python", "r", "pandas", "numpy", "scikitlearn", "jupyter", "plotly", "postgresql", "apachespark", "kaggle"] }
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "projects",
+        "github_stats",
+        "social"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hi 👋, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "📊 About Me",
+        "tech_stack": "🧪 Data Toolkit",
+        "projects": "📁 Notebooks & Projects",
+        "github_stats": "📈 Stats",
+        "social": "🌐 Connect"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "flat-square"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "flat-square"
+      },
+      "stats": {
+        "theme": "gruvbox",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Data Scientist | Turning data into decisions",
+        "tech": [
+          "python",
+          "r",
+          "pandas",
+          "numpy",
+          "scikitlearn",
+          "jupyter",
+          "plotly",
+          "postgresql",
+          "apachespark",
+          "kaggle"
+        ]
+      }
     },
     {
-      "id": "open-source", "name": "Open Source Contributor", "accent": "#56D364",
+      "id": "open-source",
+      "name": "Open Source Contributor",
+      "accent": "#56D364",
       "description": "Contributions, sponsors and pinned repositories take centre stage.",
-      "sections": ["header", "about", "projects", "github_stats", "trophies", "tech_stack", "donations", "social"],
-      "header": { "style": "centered", "greeting": "Hey 👋, I'm" }, "align": "center", "dividers": true,
-      "headings": { "about": "🌱 About Me", "projects": "📦 Projects I Maintain", "github_stats": "📊 Contributions", "trophies": "🏆 Trophies", "tech_stack": "🧰 Tools", "donations": "💖 Support My Work", "social": "🔗 Connect" },
-      "tech": { "style": "badges", "badgeStyle": "flat" }, "social": { "style": "badges", "badgeStyle": "flat" },
-      "stats": { "theme": "default", "layout": "side-by-side", "showStats": true, "showLangs": true, "showStreak": true, "showActivity": false, "hideBorder": false },
+      "sections": [
+        "header",
+        "about",
+        "projects",
+        "github_stats",
+        "trophies",
+        "tech_stack",
+        "donations",
+        "social"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hey 👋, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "🌱 About Me",
+        "projects": "📦 Projects I Maintain",
+        "github_stats": "📊 Contributions",
+        "trophies": "🏆 Trophies",
+        "tech_stack": "🧰 Tools",
+        "donations": "💖 Support My Work",
+        "social": "🔗 Connect"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "flat"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "flat"
+      },
+      "stats": {
+        "theme": "default",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": true,
+        "showActivity": false,
+        "hideBorder": false
+      },
       "projectsStyle": "cards",
-      "starter": { "tagline": "Open Source Maintainer | Building in public", "tech": ["git", "github", "githubactions", "typescript", "rust", "python"] }
+      "starter": {
+        "tagline": "Open Source Maintainer | Building in public",
+        "tech": [
+          "git",
+          "github",
+          "githubactions",
+          "typescript",
+          "rust",
+          "python"
+        ]
+      }
     },
     {
-      "id": "cybersecurity", "name": "Cybersecurity Engineer", "accent": "#F85149",
+      "id": "cybersecurity",
+      "name": "Cybersecurity Engineer",
+      "accent": "#F85149",
       "description": "Dark, terminal-flavoured profile for security research and CTF work.",
-      "sections": ["header", "about", "tech_stack", "github_stats", "social"],
-      "header": { "style": "typing", "greeting": "> whoami:" }, "align": "center", "dividers": true,
-      "headings": { "about": "🛡️ About Me", "tech_stack": "🔐 Security Toolkit", "github_stats": "📊 Stats", "social": "📡 Contact" },
-      "tech": { "style": "badges", "badgeStyle": "for-the-badge" }, "social": { "style": "badges", "badgeStyle": "for-the-badge" },
-      "stats": { "theme": "chartreuse-dark", "layout": "side-by-side", "showStats": true, "showLangs": true, "showStreak": false, "showActivity": false, "hideBorder": true },
-      "starter": { "tagline": "Security Engineer | Pentesting, AppSec & CTFs", "tech": ["kalilinux", "python", "gnubash", "wireshark", "burpsuite", "metasploit", "owasp", "hackthebox", "tryhackme", "docker"] }
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "github_stats",
+        "social"
+      ],
+      "header": {
+        "style": "typing",
+        "greeting": "> whoami:"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "🛡️ About Me",
+        "tech_stack": "🔐 Security Toolkit",
+        "github_stats": "📊 Stats",
+        "social": "📡 Contact"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "chartreuse-dark",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Security Engineer | Pentesting, AppSec & CTFs",
+        "tech": [
+          "kalilinux",
+          "python",
+          "gnubash",
+          "wireshark",
+          "burpsuite",
+          "metasploit",
+          "owasp",
+          "hackthebox",
+          "tryhackme",
+          "docker"
+        ]
+      }
     },
     {
-      "id": "student", "name": "Student / Beginner Developer", "accent": "#79C0FF",
+      "id": "student",
+      "name": "Student / Beginner Developer",
+      "accent": "#79C0FF",
       "description": "Friendly layout for learners: what you're studying, building and aiming for.",
-      "sections": ["header", "about", "tech_stack", "github_stats", "social", "fun"],
-      "header": { "style": "centered", "greeting": "Hi 👋, I'm" }, "align": "center", "dividers": false,
-      "headings": { "about": "📚 About Me", "tech_stack": "💻 Languages & Tools I'm Learning", "github_stats": "📊 My Progress", "social": "🤝 Connect", "fun": "😄 Fun Corner" },
-      "tech": { "style": "icons", "badgeStyle": "flat" }, "social": { "style": "badges", "badgeStyle": "flat" },
-      "stats": { "theme": "default", "layout": "side-by-side", "showStats": true, "showLangs": true, "showStreak": true, "showActivity": false, "hideBorder": false },
-      "starter": { "tagline": "CS Student | Aspiring Software Engineer", "tech": ["python", "c", "javascript", "html5", "css", "git", "github", "linux"] }
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "github_stats",
+        "social",
+        "fun"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hi 👋, I'm"
+      },
+      "align": "center",
+      "dividers": false,
+      "headings": {
+        "about": "📚 About Me",
+        "tech_stack": "💻 Languages & Tools I'm Learning",
+        "github_stats": "📊 My Progress",
+        "social": "🤝 Connect",
+        "fun": "😄 Fun Corner"
+      },
+      "tech": {
+        "style": "icons",
+        "badgeStyle": "flat"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "flat"
+      },
+      "stats": {
+        "theme": "default",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": true,
+        "showActivity": false,
+        "hideBorder": false
+      },
+      "starter": {
+        "tagline": "CS Student | Aspiring Software Engineer",
+        "tech": [
+          "python",
+          "c",
+          "javascript",
+          "html5",
+          "css",
+          "git",
+          "github",
+          "linux"
+        ]
+      }
     },
     {
-      "id": "creative", "name": "Creative Developer", "accent": "#FF7B72",
+      "id": "creative",
+      "name": "Creative Developer",
+      "accent": "#FF7B72",
       "description": "Playful profile with animation, quotes, jokes and creative coding tools.",
-      "sections": ["header", "about", "tech_stack", "projects", "fun", "social", "visitor_counter"],
-      "header": { "style": "banner", "greeting": "Hello, world! I'm" }, "align": "center", "dividers": false,
-      "headings": { "about": "🎨 About Me", "tech_stack": "🧪 Creative Toolbox", "projects": "🌈 Experiments", "fun": "🎲 Random Fun", "social": "👋 Say Hello" },
-      "tech": { "style": "icons", "badgeStyle": "for-the-badge" }, "social": { "style": "icons", "badgeStyle": "for-the-badge" },
-      "stats": { "theme": "merko", "layout": "side-by-side", "showStats": false, "showLangs": false, "showStreak": false, "showActivity": false, "hideBorder": true },
-      "starter": { "tagline": "Creative Developer | Generative art, motion & interactive web", "tech": ["javascript", "threedotjs", "gsap", "webgl", "blender", "figma", "svelte", "unity"] }
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "projects",
+        "fun",
+        "social",
+        "visitor_counter"
+      ],
+      "header": {
+        "style": "banner",
+        "greeting": "Hello, world! I'm"
+      },
+      "align": "center",
+      "dividers": false,
+      "headings": {
+        "about": "🎨 About Me",
+        "tech_stack": "🧪 Creative Toolbox",
+        "projects": "🌈 Experiments",
+        "fun": "🎲 Random Fun",
+        "social": "👋 Say Hello"
+      },
+      "tech": {
+        "style": "icons",
+        "badgeStyle": "for-the-badge"
+      },
+      "social": {
+        "style": "icons",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "merko",
+        "layout": "side-by-side",
+        "showStats": false,
+        "showLangs": false,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Creative Developer | Generative art, motion & interactive web",
+        "tech": [
+          "javascript",
+          "threedotjs",
+          "gsap",
+          "webgl",
+          "blender",
+          "figma",
+          "svelte",
+          "unity"
+        ]
+      }
     },
     {
-      "id": "modern-dark", "name": "Modern Dark Profile", "accent": "#7C3AED",
+      "id": "modern-dark",
+      "name": "Modern Dark Profile",
+      "accent": "#7C3AED",
       "description": "Sleek dark aesthetic with a typing header, trophies and themed stat cards.",
-      "sections": ["header", "social", "about", "tech_stack", "github_stats", "trophies", "visitor_counter"],
-      "header": { "style": "typing", "greeting": "Hi 👋, I'm" }, "align": "center", "dividers": true,
-      "headings": { "about": "🌌 About Me", "tech_stack": "⚡ Tech Stack", "github_stats": "📊 GitHub Stats", "trophies": "🏆 Trophies", "social": "" },
-      "tech": { "style": "badges", "badgeStyle": "for-the-badge" }, "social": { "style": "badges", "badgeStyle": "for-the-badge" },
-      "stats": { "theme": "tokyonight", "layout": "side-by-side", "showStats": true, "showLangs": true, "showStreak": true, "showActivity": true, "hideBorder": true },
-      "starter": { "tagline": "Software Developer | Open Source Enthusiast", "tech": ["typescript", "python", "react", "nodedotjs", "docker", "linux"] }
+      "sections": [
+        "header",
+        "social",
+        "about",
+        "tech_stack",
+        "github_stats",
+        "trophies",
+        "visitor_counter"
+      ],
+      "header": {
+        "style": "typing",
+        "greeting": "Hi 👋, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "🌌 About Me",
+        "tech_stack": "⚡ Tech Stack",
+        "github_stats": "📊 GitHub Stats",
+        "trophies": "🏆 Trophies",
+        "social": ""
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "tokyonight",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": true,
+        "showActivity": true,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Software Developer | Open Source Enthusiast",
+        "tech": [
+          "typescript",
+          "python",
+          "react",
+          "nodedotjs",
+          "docker",
+          "linux"
+        ]
+      }
     },
     {
-      "id": "minimalist", "name": "Minimalist Profile", "accent": "#C9D1D9",
+      "id": "minimalist",
+      "name": "Minimalist Profile",
+      "accent": "#C9D1D9",
       "description": "A few honest lines and plain links. No badges, no images.",
-      "sections": ["header", "about", "social"],
-      "header": { "style": "left", "greeting": "" }, "align": "left", "dividers": false,
-      "headings": { "about": "", "social": "" },
-      "tech": { "style": "names", "badgeStyle": "flat" }, "social": { "style": "text", "badgeStyle": "flat" },
-      "stats": { "theme": "default", "layout": "stacked", "showStats": false, "showLangs": false, "showStreak": false, "showActivity": false, "hideBorder": true },
-      "starter": { "tagline": "", "tech": [] }
+      "sections": [
+        "header",
+        "about",
+        "social"
+      ],
+      "header": {
+        "style": "left",
+        "greeting": ""
+      },
+      "align": "left",
+      "dividers": false,
+      "headings": {
+        "about": "",
+        "social": ""
+      },
+      "tech": {
+        "style": "names",
+        "badgeStyle": "flat"
+      },
+      "social": {
+        "style": "text",
+        "badgeStyle": "flat"
+      },
+      "stats": {
+        "theme": "default",
+        "layout": "stacked",
+        "showStats": false,
+        "showLangs": false,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "",
+        "tech": []
+      }
     },
     {
-      "id": "statistics-focused", "name": "Statistics-Focused Profile", "accent": "#E3B341",
+      "id": "statistics-focused",
+      "name": "Statistics-Focused Profile",
+      "accent": "#E3B341",
       "description": "Every stat card: profile stats, languages, streak, activity graph and trophies.",
-      "sections": ["header", "github_stats", "trophies", "tech_stack", "social", "visitor_counter"],
-      "header": { "style": "centered", "greeting": "Hi 👋, I'm" }, "align": "center", "dividers": true,
-      "headings": { "github_stats": "📊 GitHub Statistics", "trophies": "🏆 GitHub Trophies", "tech_stack": "🛠️ Languages & Tools", "social": "🔗 Connect" },
-      "tech": { "style": "icons", "badgeStyle": "flat" }, "social": { "style": "badges", "badgeStyle": "flat" },
-      "stats": { "theme": "onedark", "layout": "side-by-side", "showStats": true, "showLangs": true, "showStreak": true, "showActivity": true, "hideBorder": true },
-      "starter": { "tagline": "Developer | Shipping code every day", "tech": ["javascript", "python", "git"] }
+      "sections": [
+        "header",
+        "github_stats",
+        "trophies",
+        "tech_stack",
+        "social",
+        "visitor_counter"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hi 👋, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "github_stats": "📊 GitHub Statistics",
+        "trophies": "🏆 GitHub Trophies",
+        "tech_stack": "🛠️ Languages & Tools",
+        "social": "🔗 Connect"
+      },
+      "tech": {
+        "style": "icons",
+        "badgeStyle": "flat"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "flat"
+      },
+      "stats": {
+        "theme": "onedark",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": true,
+        "showActivity": true,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Developer | Shipping code every day",
+        "tech": [
+          "javascript",
+          "python",
+          "git"
+        ]
+      }
+    },
+    {
+      "id": "game-developer",
+      "name": "Game Developer",
+      "accent": "#FF6B6B",
+      "description": "Playful layout for game devs: engines, jams and playable projects up front.",
+      "sections": [
+        "header",
+        "about",
+        "projects",
+        "tech_stack",
+        "github_stats",
+        "social",
+        "fun"
+      ],
+      "header": {
+        "style": "banner",
+        "greeting": "Player one, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "🎮 About Me",
+        "projects": "🕹️ Games & Prototypes",
+        "tech_stack": "🧰 Engines & Tools",
+        "github_stats": "📊 Stats",
+        "social": "🌐 Find Me",
+        "fun": "🎲 Bonus Level"
+      },
+      "tech": {
+        "style": "icons",
+        "badgeStyle": "for-the-badge"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "radical",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Game Developer | Gameplay programming & game jams",
+        "tech": [
+          "unity",
+          "unrealengine",
+          "godotengine",
+          "csharp",
+          "cplusplus",
+          "blender",
+          "git"
+        ]
+      },
+      "projectsStyle": "cards"
+    },
+    {
+      "id": "mobile-developer",
+      "name": "Mobile Developer",
+      "accent": "#34D399",
+      "description": "Apps first: platforms, frameworks and store-ready projects.",
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "projects",
+        "github_stats",
+        "social"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hi 👋, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "📱 About Me",
+        "tech_stack": "⚙️ Mobile Stack",
+        "projects": "🚀 Apps I've Built",
+        "github_stats": "📊 Stats",
+        "social": "🤝 Connect"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "tokyonight",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Mobile Developer | iOS, Android & cross-platform",
+        "tech": [
+          "kotlin",
+          "swift",
+          "flutter",
+          "dart",
+          "reactnative",
+          "android",
+          "ios",
+          "firebase",
+          "xcode",
+          "androidstudio"
+        ]
+      }
+    },
+    {
+      "id": "web3-developer",
+      "name": "Web3 / Blockchain Developer",
+      "accent": "#F7931A",
+      "description": "Smart contracts, dApps and on-chain projects with a dark, techy look.",
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "projects",
+        "github_stats",
+        "social"
+      ],
+      "header": {
+        "style": "typing",
+        "greeting": "gm 👋, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "⛓️ About Me",
+        "tech_stack": "🔐 Web3 Toolkit",
+        "projects": "🧩 dApps & Contracts",
+        "github_stats": "📊 Stats",
+        "social": "🌐 Connect"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "dracula",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Web3 Developer | Smart contracts & decentralised apps",
+        "tech": [
+          "solidity",
+          "typescript",
+          "rust",
+          "nodedotjs",
+          "react",
+          "nextdotjs",
+          "git"
+        ]
+      }
+    },
+    {
+      "id": "cloud-architect",
+      "name": "Cloud Architect",
+      "accent": "#0EA5E9",
+      "description": "Clean, senior profile for architects: platforms, certifications and impact.",
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "badges",
+        "github_stats",
+        "social"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hello, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "🏗️ About Me",
+        "tech_stack": "☁️ Platforms & Tooling",
+        "badges": "🎓 Certifications",
+        "github_stats": "📊 Activity",
+        "social": "🔗 Connect"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "flat-square",
+        "group": true
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "flat-square"
+      },
+      "stats": {
+        "theme": "github_dark",
+        "layout": "stacked",
+        "showStats": true,
+        "showLangs": false,
+        "showStreak": false,
+        "showActivity": true,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Cloud Architect | Designing resilient, cost-aware systems",
+        "tech": [
+          "aws",
+          "azure",
+          "googlecloud",
+          "terraform",
+          "kubernetes",
+          "docker",
+          "prometheus",
+          "grafana"
+        ]
+      }
+    },
+    {
+      "id": "qa-engineer",
+      "name": "QA / Test Engineer",
+      "accent": "#22C55E",
+      "description": "Quality-focused layout: test frameworks, automation and reliability.",
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "projects",
+        "github_stats",
+        "social"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hi, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "🧪 About Me",
+        "tech_stack": "✅ Testing Toolkit",
+        "projects": "🔍 Automation Projects",
+        "github_stats": "📊 Stats",
+        "social": "🤝 Connect"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "gruvbox",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "QA Engineer | Test automation & quality advocacy",
+        "tech": [
+          "playwright",
+          "cypress",
+          "selenium",
+          "jest",
+          "pytest",
+          "postman",
+          "k6",
+          "githubactions"
+        ]
+      }
+    },
+    {
+      "id": "embedded-iot",
+      "name": "Embedded & IoT Engineer",
+      "accent": "#14B8A6",
+      "description": "Hardware-meets-software profile for firmware, robotics and IoT.",
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "projects",
+        "github_stats",
+        "social"
+      ],
+      "header": {
+        "style": "left",
+        "greeting": "Hi, I'm"
+      },
+      "align": "left",
+      "dividers": false,
+      "headings": {
+        "about": "🔌 About Me",
+        "tech_stack": "🛠️ Hardware & Firmware",
+        "projects": "🤖 Builds",
+        "github_stats": "📊 Stats",
+        "social": "📡 Contact"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "flat"
+      },
+      "social": {
+        "style": "text",
+        "badgeStyle": "flat"
+      },
+      "stats": {
+        "theme": "onedark",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Embedded Engineer | Firmware, robotics & IoT",
+        "tech": [
+          "c",
+          "cplusplus",
+          "rust",
+          "python",
+          "arduino",
+          "raspberrypi",
+          "linux",
+          "mqtt"
+        ]
+      }
+    },
+    {
+      "id": "devrel-writer",
+      "name": "Developer Advocate / Technical Writer",
+      "accent": "#EC4899",
+      "description": "Writing, talks and community — with blog links and a friendly tone.",
+      "sections": [
+        "header",
+        "about",
+        "social",
+        "projects",
+        "tech_stack",
+        "fun"
+      ],
+      "header": {
+        "style": "typing",
+        "greeting": "Hey there, I'm"
+      },
+      "align": "center",
+      "dividers": false,
+      "headings": {
+        "about": "✍️ About Me",
+        "social": "📚 Read & Watch",
+        "projects": "🎤 Talks, Posts & Projects",
+        "tech_stack": "🧰 Things I Write About",
+        "fun": "💬 Quote of the Day"
+      },
+      "tech": {
+        "style": "names",
+        "badgeStyle": "flat"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "default",
+        "layout": "stacked",
+        "showStats": false,
+        "showLangs": false,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Developer Advocate | Writing docs people actually read",
+        "tech": [
+          "markdown",
+          "javascript",
+          "python",
+          "docusaurus",
+          "hugo",
+          "github"
+        ]
+      }
+    },
+    {
+      "id": "ux-engineer",
+      "name": "UI/UX Engineer",
+      "accent": "#A855F7",
+      "description": "For designer-developers: design tools next to code, lots of whitespace.",
+      "sections": [
+        "header",
+        "about",
+        "projects",
+        "tech_stack",
+        "social"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hi, I'm"
+      },
+      "align": "center",
+      "dividers": false,
+      "headings": {
+        "about": "🎨 About Me",
+        "projects": "🖌️ Selected Work",
+        "tech_stack": "🧩 Design & Code",
+        "social": "✨ Say Hello"
+      },
+      "tech": {
+        "style": "icons",
+        "badgeStyle": "flat"
+      },
+      "social": {
+        "style": "icons",
+        "badgeStyle": "flat"
+      },
+      "stats": {
+        "theme": "default",
+        "layout": "stacked",
+        "showStats": false,
+        "showLangs": false,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "UI/UX Engineer | Design systems & delightful interfaces",
+        "tech": [
+          "figma",
+          "sketch",
+          "react",
+          "typescript",
+          "tailwindcss",
+          "storybook",
+          "framer"
+        ]
+      }
+    },
+    {
+      "id": "freelancer",
+      "name": "Freelancer — Hire Me",
+      "accent": "#F59E0B",
+      "description": "Client-facing profile: services, availability badge, projects and contact first.",
+      "sections": [
+        "header",
+        "badges",
+        "about",
+        "projects",
+        "tech_stack",
+        "social",
+        "donations"
+      ],
+      "header": {
+        "style": "centered",
+        "greeting": "Hi, I'm"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "badges": "",
+        "about": "💼 What I Do",
+        "projects": "⭐ Recent Work",
+        "tech_stack": "🛠️ Services & Stack",
+        "social": "📬 Hire Me",
+        "donations": "☕ Support"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "for-the-badge"
+      },
+      "stats": {
+        "theme": "default",
+        "layout": "stacked",
+        "showStats": false,
+        "showLangs": false,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Freelance Developer | Available for new projects",
+        "tech": [
+          "javascript",
+          "php",
+          "laravel",
+          "wordpress",
+          "react",
+          "mysql"
+        ],
+        "badges": [
+          {
+            "label": "Available for",
+            "message": "Freelance",
+            "color": "2EA043",
+            "style": "for-the-badge"
+          },
+          {
+            "label": "Response time",
+            "message": "< 24h",
+            "color": "0969DA",
+            "style": "for-the-badge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "researcher",
+      "name": "Researcher / Academic",
+      "accent": "#6366F1",
+      "description": "Publications, research interests and reproducible code — calm and text-first.",
+      "sections": [
+        "header",
+        "about",
+        "projects",
+        "tech_stack",
+        "social"
+      ],
+      "header": {
+        "style": "left",
+        "greeting": ""
+      },
+      "align": "left",
+      "dividers": false,
+      "headings": {
+        "about": "🔬 Research Interests",
+        "projects": "📄 Papers & Code",
+        "tech_stack": "🧪 Tools",
+        "social": "🎓 Elsewhere"
+      },
+      "tech": {
+        "style": "names",
+        "badgeStyle": "flat"
+      },
+      "social": {
+        "style": "text",
+        "badgeStyle": "flat"
+      },
+      "stats": {
+        "theme": "default",
+        "layout": "stacked",
+        "showStats": false,
+        "showLangs": false,
+        "showStreak": false,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "PhD Researcher | Machine learning & reproducible science",
+        "tech": [
+          "python",
+          "r",
+          "pytorch",
+          "jupyter",
+          "latex",
+          "julia"
+        ]
+      },
+      "projectsStyle": "table"
+    },
+    {
+      "id": "retro-terminal",
+      "name": "Retro Terminal",
+      "accent": "#39D353",
+      "description": "Green-on-black hacker vibe with a typing header and monospace energy.",
+      "sections": [
+        "header",
+        "about",
+        "tech_stack",
+        "github_stats",
+        "trophies",
+        "visitor_counter"
+      ],
+      "header": {
+        "style": "typing",
+        "greeting": "$ echo"
+      },
+      "align": "center",
+      "dividers": true,
+      "headings": {
+        "about": "> cat about.txt",
+        "tech_stack": "> ls ~/stack",
+        "github_stats": "> git log --stats",
+        "trophies": "> ./trophies.sh"
+      },
+      "tech": {
+        "style": "badges",
+        "badgeStyle": "flat-square"
+      },
+      "social": {
+        "style": "badges",
+        "badgeStyle": "flat-square"
+      },
+      "stats": {
+        "theme": "chartreuse-dark",
+        "layout": "side-by-side",
+        "showStats": true,
+        "showLangs": true,
+        "showStreak": true,
+        "showActivity": false,
+        "hideBorder": true
+      },
+      "starter": {
+        "tagline": "Developer | Living in the terminal",
+        "tech": [
+          "linux",
+          "gnubash",
+          "vim",
+          "git",
+          "python",
+          "c"
+        ]
+      }
     }
   ]
 }

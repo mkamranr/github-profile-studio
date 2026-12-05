@@ -14,13 +14,17 @@ page_header(['title' => 'Documentation', 'active' => 'docs', 'description' => 'H
     <a href="#quick-start">Quick start</a>
     <a href="#publish">Publish on GitHub</a>
     <a href="#editor">Using the editor</a>
+    <a href="#import">Importing a README</a>
+    <a href="#sharing">Sharing a layout</a>
+    <a href="#optional">Optional features</a>
+    <a href="#languages">Languages</a>
     <a href="#providers">Stats providers</a>
     <a href="#visitor-counter">Visitor counter</a>
     <a href="#preview">About the preview</a>
     <a href="#privacy">Privacy</a>
     <a href="#self-hosting">Self-hosting</a>
   </nav>
-  <article class="doc-content">
+  <article class="doc-content" data-no-i18n>
     <h1>Documentation</h1>
     <p>GitHub Profile Studio generates the Markdown for a GitHub profile README. Everything runs in your browser; the server is only used to fetch public GitHub data and to serve the optional visitor counter.</p>
 
@@ -48,6 +52,26 @@ page_header(['title' => 'Documentation', 'active' => 'docs', 'description' => 'H
       <li><strong>Backup:</strong> Settings → Export configuration saves <code>profile-config.json</code>; Import restores it on any device.</li>
       <li><strong>Markdown:</strong> text fields accept Markdown — <code>**bold**</code>, <code>[links](https://…)</code>, lists and more.</li>
     </ul>
+
+    <h2 id="import">Importing a README</h2>
+    <p>Already have a profile README? Open <strong>Import README</strong> in the editor and either fetch it from GitHub, upload the file or paste the Markdown. Press <strong>Analyse</strong> to see what was recognised — header, About bullets, tech stack, social and donation links, stats and trophies, projects and badges — untick anything you don't want, then choose <strong>Replace my profile</strong> or <strong>Merge into my profile</strong>.</p>
+    <p>Anything the importer can't map (free text, unusual images) is kept as a custom section, so nothing is lost. Every import can be undone.</p>
+
+    <h2 id="sharing">Sharing a layout</h2>
+    <p>Under <strong>Templates → Share your layout</strong> you can create a link to your current design: section order, headings, header style, badge styles and themes. Your name, links, text and username are never part of the link. Whoever opens it is asked before anything changes, and their own content is kept.</p>
+    <p>The <strong>profile checklist</strong> at the top of the preview lists what is missing or broken, with a <strong>Fix</strong> button for each item.</p>
+
+    <h2 id="optional">Optional features (for site owners)</h2>
+    <p>These are off by default and need configuration in <code>config/config.php</code>:</p>
+    <ul>
+      <li><strong>Sign in with GitHub</strong> — contribution statistics for the signed-in user (commits, pull requests, reviews, streaks). Requires a free GitHub OAuth app with the callback URL <code><?= e($self) ?>/auth/callback.php</code>.</li>
+      <li><strong>Saved profiles</strong> — store profiles on the server per GitHub account (files or MySQL).</li>
+      <li><strong>AI writing suggestions</strong> — any OpenAI-compatible API, such as a free local model with Ollama.</li>
+    </ul>
+    <p>The GitHub access token stays in the server session and is never sent to the browser. See <code>README.md</code> for setup.</p>
+
+    <h2 id="languages">Languages</h2>
+    <p>The interface is available in English, Español, Français, Deutsch and Português (Brasil). It follows your browser's language; use the switcher in the header to change it. Your README itself is never translated.</p>
 
     <h2 id="providers">Statistics providers</h2>
     <p>Stats cards, trophies, streaks, typing headers, quotes and jokes are images rendered by independent open-source services. The generated README just links to them, so they load when someone views your profile.</p>
@@ -80,6 +104,7 @@ page_header(['title' => 'Documentation', 'active' => 'docs', 'description' => 'H
       <li>Fetching a profile sends only the username to this server, which asks GitHub's public API.</li>
       <li>The visitor counter stores a number per username. If daily de-duplication is enabled, it stores a salted one-way hash per day — never a raw IP address.</li>
       <li>The preview loads images (badges, stats cards) from the providers your README uses, as GitHub itself would.</li>
+      <li>If the site owner enabled GitHub sign-in, a session cookie is set only after you sign in or use an optional feature; your GitHub token stays on the server. If AI suggestions are enabled, only the text you choose to improve is sent to the configured AI service.</li>
     </ul>
 
     <h2 id="self-hosting">Self-hosting</h2>

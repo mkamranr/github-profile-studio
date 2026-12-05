@@ -62,10 +62,44 @@ return [
         'allowed_ips'     => [],
     ],
 
+    // ---- Optional features (all off by default) ---------------------------
+
+    // "Sign in with GitHub": richer contribution stats and cloud-saved profiles.
+    // Create a free OAuth app at https://github.com/settings/developers with the
+    // callback URL  https://YOUR-DOMAIN/auth/callback.php
+    // Only the read:user scope is requested; the token never leaves the server.
+    'github_oauth' => [
+        'enabled'       => false,
+        'client_id'     => '',
+        'client_secret' => '',
+    ],
+
+    // Save profiles to the server (requires GitHub sign-in).
+    'accounts' => [
+        'enabled'      => false,
+        'driver'       => 'file',   // 'file' (storage/profiles) or 'mysql' (see database/schema.sql)
+        'max_profiles' => 10,       // per user
+    ],
+
+    // AI writing suggestions through any OpenAI-compatible API. Free options:
+    // a local Ollama (base_url http://localhost:11434/v1, model e.g. "llama3.1"),
+    // or any provider you choose. Nothing is sent anywhere unless you enable this.
+    'ai' => [
+        'enabled'         => false,
+        'base_url'        => '',
+        'api_key'         => '',
+        'model'           => '',
+        'timeout'         => 25,
+        'daily_limit'     => 300,   // site-wide cap per day
+        'require_sign_in' => false, // true = only signed-in users can request suggestions
+    ],
+
     'rate_limits' => [
         // [max requests, window in seconds] per client
         'github'  => [30, 60],
         'visitor' => [120, 60],
         'admin_login' => [5, 900],
+        'ai'          => [10, 600],
+        'profiles'    => [60, 60],
     ],
 ];

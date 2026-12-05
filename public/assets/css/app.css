@@ -263,3 +263,5 @@ a.feature:hover { text-decoration: none; }
 
 .tpl-body h2.h3, .feature h2.h3 { font-size: 16px; margin: 0 0 6px; }
 .tpl-body h2.h3 { margin: 0; }
+
+.lang-switch { width: auto; height: 34px; padding: 0 28px 0 10px; font-size: 13px; background-color: transparent; border-color: var(--border); background-position: calc(100% - 15px) 14px, calc(100% - 10px) 14px; }

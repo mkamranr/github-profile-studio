@@ -29,6 +29,28 @@ return [
         'github'  => [30, 60],
         'visitor' => [120, 60],
         'admin_login' => [5, 900],
+        'ai'          => [10, 600],
+        'profiles'    => [60, 60],
+    ],
+    // Optional features — all disabled by default.
+    'github_oauth' => [
+        'enabled'       => false,
+        'client_id'     => '',
+        'client_secret' => '',
+    ],
+    'accounts' => [
+        'enabled'      => false,
+        'driver'       => 'file',   // 'file' or 'mysql'
+        'max_profiles' => 10,
+    ],
+    'ai' => [
+        'enabled'          => false,
+        'base_url'         => '',   // any OpenAI-compatible API, e.g. http://localhost:11434/v1 (Ollama)
+        'api_key'          => '',
+        'model'            => '',
+        'timeout'          => 25,
+        'daily_limit'      => 300,  // total suggestions per day for the whole site
+        'require_sign_in'  => false,
     ],
     // Server-wide default provider URLs for the editor (set from the admin panel).
     'providers' => [],

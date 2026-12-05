@@ -64,6 +64,19 @@ final class Response
         exit;
     }
 
+    /** Like methodGuard, but accepts a request body up to $maxBytes (for JSON POST endpoints). */
+    public static function methodGuardBody(array $allowed, int $maxBytes): void
+    {
+        $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        if (!in_array($method, $allowed, true)) {
+            header('Allow: ' . implode(', ', $allowed));
+            self::error('method_not_allowed', 'Method not allowed.', 405);
+        }
+        if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > $maxBytes) {
+            self::error('payload_too_large', 'Request body too large.', 413);
+        }
+    }
+
     public static function methodGuard(array $allowed = ['GET', 'HEAD']): void
     {
         $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';

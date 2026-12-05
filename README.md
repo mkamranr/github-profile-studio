@@ -14,6 +14,7 @@ watch the live preview, then copy the Markdown or download `README.md`.
 [![No build step](https://img.shields.io/badge/build%20step-none-2ea043?style=flat-square)](#how-it-works)
 [![Database optional](https://img.shields.io/badge/database-optional-0969da?style=flat-square&logo=mysql&logoColor=white)](#configuration)
 [![WCAG 2.1 AA](https://img.shields.io/badge/accessibility-WCAG%202.1%20AA-6d4aff?style=flat-square)](#accessibility)
+[![Languages: 5](https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20FR%20%C2%B7%20DE%20%C2%B7%20PT--BR-0e8a16?style=flat-square)](#translations)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 [Features](#features) · [Quick start](#quick-start) · [Deploy](#deploy-on-shared-hosting) · [Configuration](#configuration) · [Admin panel](#admin-panel) · [API](#api) · [Contributing](#contributing)
@@ -44,9 +45,15 @@ Node server. GitHub Profile Studio is different:
 <td width="50%" valign="top">
 
 ### 🎨 Templates
-15 professionally designed layouts — Minimal, Software Engineer, AI/ML, Full Stack, Backend, Frontend, DevOps,
-Data Scientist, Open Source, Cybersecurity, Student, Creative, Modern Dark, Minimalist and Statistics-Focused.
-Switching templates **keeps your content**; only layout and styles change.
+26 professionally designed layouts — from Minimal and Software Engineer to Game Developer, Web3, Cloud Architect,
+QA, Embedded & IoT, DevRel, UI/UX, Freelancer, Researcher and Retro Terminal. Switching templates **keeps your
+content**; only layout and styles change. Feeling indecisive? Hit **Surprise me**.
+
+### 📥 Import your existing README
+Paste your current profile README, upload the file, or fetch it straight from GitHub. Badges, devicons and
+skill icons become tech-stack items, links become social and donation buttons, stats cards keep their themes,
+"About me" bullets are recognised — and anything unknown is kept as a custom section, so nothing is lost.
+Replace your profile or merge into it, with one-click undo.
 
 ### 🐙 GitHub integration
 Enter a username and your public name, bio, location, company, website, avatar and social links are filled in
@@ -82,12 +89,28 @@ Undo/redo · autosave in the browser · section enable/disable and reordering ·
 JSON export/import of your configuration · one-click copy (with fallbacks) · `README.md` download ·
 raw Markdown view · keyboard shortcuts.
 
+### ✅ Profile checklist
+A live score at the top of the preview with friendly hints — "add a tagline", "your stats need a username",
+"add alt text to 2 images", "fix an invalid link" — each with a **Fix** button that jumps to the right panel.
+
+### 🔗 Shareable layouts
+Share your design as a link: section order, headings, header style, badge styles and themes travel in a compact
+URL. **Your name, links and text are never included.** Whoever opens it keeps their own content.
+
+### 🌍 Five languages
+English, Español, Français, Deutsch and Português (Brasil), picked from the browser or the header switcher.
+
 ### 📱 Responsive
 Three columns on desktop, a slide-over preview on tablets, and a tabbed layout with a fixed action bar on phones.
 
 </td>
 </tr>
 </table>
+
+**Optional, off by default, for site owners:** *Sign in with GitHub* for richer contribution stats (commits, PRs,
+reviews, streaks), **cloud-saved profiles**, and **AI writing suggestions** through any OpenAI-compatible API —
+including a free local model with Ollama. None of them is required, and none needs a paid service.
+[Set them up →](#optional-features)
 
 ## Screenshots
 
@@ -190,6 +213,7 @@ optional — the app runs with no config file at all.
 | `visitor.hash_salt` | *random per install* | Secret salt for visitor hashes |
 | `rate_limits.*` | `github` 30/min · `visitor` 120/min · `admin_login` 5/15 min | `[max, seconds]` per client |
 | `admin.*` | disabled | See [Admin panel](#admin-panel) |
+| `github_oauth.*` · `accounts.*` · `ai.*` | disabled | See [Optional features](#optional-features) |
 
 ### Optional: MySQL for the visitor counter
 
@@ -216,6 +240,54 @@ services; the generated README simply links to them.
 
 Public instances can be slow or rate-limited. You can set **server-wide defaults** in the admin panel, and every user
 can override any provider in *Editor → Settings → External providers*. Priority: user setting → server default → built-in.
+
+## Optional features
+
+All three are **off by default**. While off, their endpoints return 404 and the app sets no cookies at all.
+
+### Sign in with GitHub (contribution stats)
+
+1. Create a free OAuth app at **GitHub → Settings → Developer settings → OAuth Apps → New OAuth App**.
+   - Homepage URL: `https://your-domain.example`
+   - Authorization callback URL: `https://your-domain.example/auth/callback.php`
+2. Add the credentials to `config/config.php`:
+
+   ```php
+   'github_oauth' => ['enabled' => true, 'client_id' => 'Ov23li…', 'client_secret' => '…'],
+   ```
+
+Only the `read:user` scope is requested. The access token is kept in the server-side session and never reaches the
+browser. Signed-in users see a *Contribution stats* card: total contributions, commits, pull requests, reviews,
+issues, current and longest streak — for the last 12 months, including private-contribution *counts* if they share
+those on GitHub.
+
+### Saved profiles
+
+Requires GitHub sign-in. Profiles are stored per GitHub account, in `storage/profiles/` by default or in MySQL:
+
+```php
+'accounts' => ['enabled' => true, 'driver' => 'file', 'max_profiles' => 10],   // or 'driver' => 'mysql'
+```
+
+For MySQL, import `database/schema.sql` (table `saved_profiles`).
+
+### AI writing suggestions
+
+Adds **Suggest with AI** buttons to the tagline, introduction and About text. Works with any OpenAI-compatible
+`/chat/completions` API — for a completely free setup, run a local model with [Ollama](https://ollama.com):
+
+```php
+'ai' => [
+    'enabled'     => true,
+    'base_url'    => 'http://localhost:11434/v1',   // or any provider's https endpoint
+    'api_key'     => '',                            // if your provider needs one
+    'model'       => 'llama3.1',
+    'daily_limit' => 300,                           // site-wide cap per day
+],
+```
+
+Requests are rate-limited per visitor and capped per day, protected by CSRF tokens and a same-origin check, and the
+model only sees what the user typed (name, tagline, technologies, current text). Output is plain text, never HTML.
 
 ## Admin panel
 
@@ -276,6 +348,7 @@ public/                  web root
 ├── components.php       component overview
 ├── documentation.php    user documentation
 ├── admin/               optional admin panel
+├── auth/                optional GitHub sign-in
 ├── api/                 JSON & SVG endpoints
 ├── assets/
 │   ├── css/             app, editor, preview, responsive, admin
@@ -284,12 +357,13 @@ public/                  web root
 │   │   └── panels/      editor panels, lazy-loaded
 │   ├── vendor/          marked, DOMPurify (bundled locally)
 │   └── icons/           Simple Icons, Lucide sprite
-└── data/                technologies, templates, platforms, components (JSON)
+└── data/                technologies, templates, platforms, components, i18n (JSON)
 app/                     PHP: config, controllers, services, repositories, middleware, helpers, views
 config/                  your config.php (not in the repo)
 storage/                 cache, logs, counters, admin settings (writable)
 database/schema.sql      optional MySQL schema
-tools/                   build-time scripts (Node): catalog & icon sprite
+tools/                   build-time scripts (Node): catalog, icon sprite, translations, release
+tools/i18n/              translation sources (one numbered file per language)
 tests/                   Markdown engine tests (Node) and API smoke tests (bash)
 docs/screenshots/        images used in this README
 ```
@@ -305,7 +379,13 @@ All endpoints are `GET`-only, validate every parameter, reject request bodies, a
 | `/api/statistics.php?username=` | Totals from public, non-forked repositories |
 | `/api/visitor-counter.php?username=` | Profile-views badge (SVG) — see below |
 | `/api/icon.php?slug=&color=` | Bundled Simple Icons SVG, recoloured |
+| `/api/github-readme.php?username=` | The user's current profile README as Markdown (for import) |
 | `/api/health.php` | Health status (no paths or credentials) |
+| `/api/me.php` | Which optional features are on, who is signed in, CSRF token |
+| `/auth/github.php` · `/auth/callback.php` | GitHub sign-in *(optional)* |
+| `/api/contributions.php` | Contribution stats for the signed-in user *(optional)* |
+| `/api/profiles.php` | List / load / save / delete cloud profiles — JSON + CSRF *(optional)* |
+| `/api/ai-suggest.php` | AI suggestions — POST JSON + CSRF *(optional)* |
 
 **Visitor counter options:** `label`, `color`, `label_color`, `style` (`flat`, `flat-square`, `plastic`,
 `for-the-badge`), `icon=1`, `abbreviated=short`, `format=json`, `peek=1` (read without counting).
@@ -314,6 +394,23 @@ With URL rewriting enabled, `/api/views/USERNAME` is an alias.
 ```markdown
 ![Profile views](https://your-domain.example/api/visitor-counter.php?username=YOUR_NAME&style=for-the-badge)
 ```
+
+## Translations
+
+The interface is available in **English, Español, Français, Deutsch and Português (Brasil)**. The language comes
+from the visitor's browser settings, and the header switcher remembers a choice in a cookie. The generated README is
+never translated — it is your content.
+
+How it works: English is the source language. `tools/i18n/keys.json` lists every interface string (plus a few
+patterns such as `Fix: {x}` for messages with numbers or names), and each language has a numbered file
+`tools/i18n/<lang>.txt`. `tools/build-i18n.mjs` checks every file (no missing lines, placeholders and line breaks
+preserved) and writes `public/data/i18n/<lang>.json`. The page embeds the dictionary for the current language and a
+tiny script translates the interface as it renders, so no code changes are needed to translate a new panel.
+
+**Adding a language:** copy an existing `tools/i18n/<lang>.txt`, translate the text after each `|`, add the native
+name to `NAMES` in `tools/build-i18n.mjs`, then run `node tools/build-i18n.mjs`. Corrections from native speakers
+are very welcome — the current translations were machine-assisted. Right-to-left languages (Arabic, Urdu, Hebrew)
+need layout work and are on the roadmap.
 
 ## Extending
 
@@ -357,8 +454,10 @@ php -S localhost:8000 -t public public/router.php &
 bash tests/api-smoke.sh http://localhost:8000
 ```
 
-The engine tests cover escaping, URL safety, section ordering, empty-section handling, provider priority and
-performance (a typical profile generates in well under 50 ms).
+The engine tests cover escaping, URL safety, section ordering, empty-section handling, provider priority,
+performance (a typical profile generates in well under 50 ms), the profile checklist, layout presets (including a
+check that no personal data leaks into share links) and the README importer — with fixtures of the most common
+real-world README styles and a full generate → import → regenerate round trip.
 
 PHP compatibility is checked with [PHPCompatibility](https://github.com/PHPCompatibility/PHPCompatibility):
 
@@ -402,19 +501,25 @@ close dialogs) and respects `prefers-reduced-motion`.
   image proxy, and caches may sit in between.
 - **Some brand logos are missing** (e.g. Java, C#, AWS, Azure, VS Code, LinkedIn) because Simple Icons removed them
   for trademark reasons. Those items fall back to text badges.
+- **The importer recognises common patterns**, not every possible README. Anything it can't map is kept verbatim in a
+  custom section for you to tidy up.
+- **Translations are machine-assisted**, and the documentation page is English-only for now.
 
 ## Roadmap
 
 Ideas for future versions — contributions welcome:
 
-- [ ] Import an existing GitHub README
-- [ ] Optional GitHub OAuth for richer contribution statistics
-- [ ] Optional accounts and cloud-saved profiles
+- [x] Import an existing GitHub README
+- [x] Profile checklist with accessibility hints
+- [x] Shareable layout presets
+- [x] Interface translations (5 languages)
+- [x] Optional GitHub sign-in for richer contribution statistics
+- [x] Optional cloud-saved profiles
+- [x] Optional AI writing suggestions (any OpenAI-compatible API, including free local models)
+- [ ] Right-to-left languages (Arabic, Urdu, Hebrew) and more translations
 - [ ] Custom theme builder and animated SVG components
-- [ ] Profile completeness and Markdown accessibility checks
 - [ ] Public, community-contributed template gallery
 - [ ] Compare README versions side by side
-- [ ] Optional AI writing suggestions (never a required paid dependency)
 
 ## Contributing
 

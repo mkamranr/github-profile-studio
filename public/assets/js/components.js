@@ -65,6 +65,7 @@ export function toast(message, type = 'success', { action, timeout = 3500 } = {}
   const el = h('div', { class: `toast ${type}`, role: type === 'error' ? 'alert' : 'status' }, icon(ic), h('span', { text: message }));
   if (action) el.append(button(action.label, { cls: 'btn btn-sm btn-outline', onClick: () => { action.fn(); el.remove(); } }));
   stack.append(el);
+  while (stack.children.length > 3) stack.firstElementChild.remove(); // keep the stack short
   setTimeout(() => el.remove(), action ? Math.max(timeout, 6000) : timeout);
 }
 

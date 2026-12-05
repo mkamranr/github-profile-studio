@@ -17,6 +17,7 @@ page_header(['title' => 'Templates', 'active' => 'templates', 'description' => '
     <div class="section-head">
       <h1>README templates</h1>
       <p>Each template sets the section order, headings, badge style and stats layout. Your own content is kept when you switch templates.</p>
+      <a class="btn btn-primary" href="<?= e(url('editor.php?template=' . rawurlencode($templates[array_rand($templates)]['id'] ?? 'minimal-developer'))) ?>" data-random-template><?= icon('sparkles') ?> Surprise me</a>
     </div>
     <div class="tpl-grid">
       <?php foreach ($templates as $t):
@@ -27,7 +28,7 @@ page_header(['title' => 'Templates', 'active' => 'templates', 'description' => '
             <div class="pills"><i></i><i></i><i></i><i></i></div>
             <div class="bar w85"></div><div class="bar w40"></div>
           </div>
-          <div class="tpl-body">
+          <div class="tpl-body" data-template-id="<?= e($t['id']) ?>">
             <h2 class="h3"><?= e($t['name']) ?></h2>
             <p><?= e($t['description']) ?></p>
             <div class="tpl-sections">

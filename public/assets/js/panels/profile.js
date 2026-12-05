@@ -3,6 +3,7 @@ import { h, panelHead, card, textInput, textArea, selectInput, numberInput, togg
 import { safeUrl, uid } from '../markdown/markdown-utils.js';
 import { fetchStatistics, LANGUAGE_ALIASES } from '../github.js';
 import { techRecord } from '../template-engine.js';
+import { contributionsCard, aiSuggest } from '../account.js';
 
 const urlCheck = v => (safeUrl(v) ? '' : 'Enter a valid http(s) URL.');
 const httpsCheck = v => (safeUrl(v, { httpsOnly: true }) ? '' : 'Use an https:// image URL.');
@@ -15,6 +16,8 @@ export async function render(root, app) {
   root.append(panelHead('Profile', 'Your name, headline and introduction — the first thing visitors see.'));
   root.append(githubCard(app));
   if (store.state.github.username) root.append(insightsCard(app));
+  const contrib = contributionsCard(app);
+  if (contrib) root.append(contrib);
   root.append(sectionBar(store, 'header', { heading: false }));
 
   root.append(card('Header style',
@@ -31,7 +34,8 @@ export async function render(root, app) {
   const details = h('div', { class: 'grid-2' },
     textInput(store, 'profile.greeting', { label: 'Greeting', placeholder: "Hi 👋, I'm", maxlength: 60 }),
     textInput(store, 'profile.name', { label: 'Display name', placeholder: 'Your name', maxlength: 80 }),
-    h('div', { class: 'span-2' }, textInput(store, 'profile.tagline', { label: 'Tagline / headline', placeholder: 'AI Engineer | Full Stack Developer', maxlength: 140 })));
+    h('div', { class: 'span-2' }, textInput(store, 'profile.tagline', { label: 'Tagline / headline', placeholder: 'AI Engineer | Full Stack Developer', maxlength: 140 }),
+      aiSuggest(app, 'tagline', { apply: t => { store.set('profile.tagline', t); app.rerender(); }, context: () => aiContext(store) })));
   root.append(card('Name & headline', details));
 
   if (style === 'typing') {
@@ -56,7 +60,9 @@ export async function render(root, app) {
   const introField = textArea(store, 'profile.intro', { label: 'Short introduction', placeholder: 'One or two sentences about what you do. Markdown is supported.', maxlength: 600, rows: 3 });
   const suggestions = h('div', { class: 'suggestions', 'aria-label': 'Example introductions' },
     (comp.intros || []).map(i => h('button', { type: 'button', text: i.role, title: i.text, on: { click: () => { store.set('profile.intro', i.text); app.rerender(); } } })));
-  root.append(card('Introduction', introField, h('div', { class: 'field' }, h('span', { class: 'field-label', text: 'Start from an example' }), suggestions)));
+  root.append(card('Introduction', introField,
+    aiSuggest(app, 'intro', { apply: t => { store.set('profile.intro', t); app.rerender(); }, context: () => ({ ...aiContext(store), current: store.state.profile.intro }) }),
+    h('div', { class: 'field' }, h('span', { class: 'field-label', text: 'Start from an example' }), suggestions)));
 
   root.append(card('Avatar',
     toggle(store, 'profile.showAvatar', 'Show avatar image in the header', { onChange: () => app.rerender() }),
@@ -183,4 +189,10 @@ function renderInsights(app, stats, catalogItems) {
       addable.length ? button('Add top languages to Tech Stack', { cls: 'btn btn-sm btn-outline', icon: 'code-xml', onClick: addLangs }) : null,
       top.length ? button('Add top repositories to Projects', { cls: 'btn btn-sm btn-outline', icon: 'folder-git-2', onClick: addProjects }) : null),
     h('p', { class: 'help muted', text: 'Counts come from your public repositories only. The stats cards in your README are rendered separately by the stats provider and may include more.' }));
+}
+
+/** What the AI may use: things the user already typed, nothing else. */
+export function aiContext(store) {
+  const s = store.state;
+  return { name: s.profile.name, tagline: s.profile.tagline, tech: s.tech.items.map(i => i.name).slice(0, 20) };
 }
