@@ -116,3 +116,41 @@ export function applyProfile(state, p) {
   if (p.email && !has('email')) add('email', p.email);
   return filled;
 }
+
+/**
+ * Simple totals from public, non-forked repositories. Uses the server
+ * endpoint (cached) when available, otherwise computes the same numbers from
+ * the repository list in the browser.
+ */
+export async function fetchStatistics(username, apiBase, loadRepos) {
+  const u = normalizeUsername(username);
+  if (!validGithubUsername(u)) throw new GitHubError('invalid_username', MESSAGES.invalid_username);
+  const p = await viaProxy(apiBase, 'statistics.php', { username: u });
+  if (!p.fallback) return p.data;
+  return computeStatistics(await loadRepos());
+}
+
+export function computeStatistics(repos) {
+  const own = repos.filter(r => !r.fork);
+  const languages = {};
+  for (const r of own) if (r.language) languages[r.language] = (languages[r.language] || 0) + 1;
+  const sorted = Object.fromEntries(Object.entries(languages).sort((a, b) => b[1] - a[1]));
+  return {
+    repositories_counted: repos.length,
+    original_repositories: own.length,
+    forked_repositories: repos.length - own.length,
+    total_stars: own.reduce((n, r) => n + (r.stars || 0), 0),
+    total_forks: own.reduce((n, r) => n + (r.forks || 0), 0),
+    languages_by_repo: sorted,
+    top_repositories: [...own].sort((a, b) => b.stars - a.stars).slice(0, 6).map(r => ({ name: r.name, stars: r.stars, language: r.language, url: r.url })),
+    note: 'Computed from public, non-forked repositories only.',
+  };
+}
+
+/** GitHub's language names → technology catalog ids, where they differ. */
+export const LANGUAGE_ALIASES = {
+  'c++': 'cplusplus', 'c#': 'csharp', 'html': 'html5', 'css': 'css', 'scss': 'sass', 'sass': 'sass', 'shell': 'gnubash',
+  'jupyter notebook': 'jupyter', 'vue': 'vuedotjs', 'dockerfile': 'docker', 'objective-c': 'apple', 'hcl': 'terraform',
+  'f#': 'fsharp', 'powershell': 'powershell', 'vim script': 'vim', 'tex': 'latex', 'svelte': 'svelte', 'astro': 'astro',
+  'jsonnet': '', 'makefile': '',
+};

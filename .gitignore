@@ -9,3 +9,4 @@ node_modules/
 /storage/admin/
 /storage/backups/
 /storage/sessions/
+/release/

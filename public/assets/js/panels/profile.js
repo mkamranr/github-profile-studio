@@ -1,6 +1,8 @@
 /** Profile panel: GitHub summary, header style, name/tagline/intro, avatar and details. */
-import { h, panelHead, card, textInput, textArea, selectInput, numberInput, toggle, colorInput, segmented, sectionBar, fieldWrap } from '../components.js';
-import { safeUrl } from '../markdown/markdown-utils.js';
+import { h, panelHead, card, textInput, textArea, selectInput, numberInput, toggle, colorInput, segmented, sectionBar, fieldWrap, button, icon, toast } from '../components.js';
+import { safeUrl, uid } from '../markdown/markdown-utils.js';
+import { fetchStatistics, LANGUAGE_ALIASES } from '../github.js';
+import { techRecord } from '../template-engine.js';
 
 const urlCheck = v => (safeUrl(v) ? '' : 'Enter a valid http(s) URL.');
 const httpsCheck = v => (safeUrl(v, { httpsOnly: true }) ? '' : 'Use an https:// image URL.');
@@ -12,6 +14,7 @@ export async function render(root, app) {
 
   root.append(panelHead('Profile', 'Your name, headline and introduction — the first thing visitors see.'));
   root.append(githubCard(app));
+  if (store.state.github.username) root.append(insightsCard(app));
   root.append(sectionBar(store, 'header', { heading: false }));
 
   root.append(card('Header style',
@@ -87,4 +90,97 @@ function githubCard(app) {
   return h('div', { class: 'notice' }, u
     ? `Using GitHub username @${u} for stats and links. Press "Fetch Profile" in the top bar to fill empty fields from your public profile.`
     : 'Tip: type your GitHub username in the top bar and press "Fetch Profile" to fill in your details automatically. Everything also works manually.');
+}
+
+/* ---------- Repository insights ---------- */
+
+function insightsCard(app) {
+  const { store } = app;
+  const u = store.state.github.username;
+  const body = h('div', { class: 'panel-loading' }, icon('loader-circle', 'icon spin'), 'Loading repository insights…');
+  const box = card(h('span', {}, 'Repository insights ', h('span', { class: 'muted', text: 'public, non-forked repositories' })), body);
+
+  const cached = app.github.stats?.for === u ? Promise.resolve(app.github.stats.data) : fetchStatistics(u, app.apiBase, () => app.loadRepos());
+  cached.then(async stats => {
+    app.github.stats = { for: u, data: stats };
+    // Note: no isConnected check — on re-render this resolves before the new panel is attached.
+    const catalog = await app.load('technologies').catch(() => ({ items: [] }));
+    body.replaceWith(renderInsights(app, stats, catalog.items));
+  }, err => {
+    body.replaceWith(h('div', { class: 'stack' },
+      h('p', { class: 'muted', text: err.message || 'Repository insights are unavailable right now.' }),
+      h('div', {}, button('Try again', { cls: 'btn btn-sm btn-outline', icon: 'refresh-cw', onClick: () => { app.github.stats = null; app.rerender(); } }))));
+  });
+  return box;
+}
+
+function renderInsights(app, stats, catalogItems) {
+  const { store } = app;
+  const fmt = n => Number(n || 0).toLocaleString();
+  const numbers = h('div', { class: 'insight-nums' },
+    [['star', stats.total_stars, 'stars'], ['git-fork', stats.total_forks, 'forks'], ['folder-git-2', stats.original_repositories, 'original repos'], ['layers', stats.forked_repositories, 'forks of others']]
+      .map(([ic, n, label]) => h('div', { class: 'insight' }, icon(ic), h('b', { text: fmt(n) }), h('span', { text: label }))));
+
+  const langs = Object.entries(stats.languages_by_repo || {}).slice(0, 8);
+  const total = langs.reduce((n, [, c]) => n + c, 0) || 1;
+  const byName = new Map(catalogItems.map(i => [i.name.toLowerCase(), i]));
+  const byId = new Map(catalogItems.map(i => [i.id, i]));
+  const match = name => {
+    const key = name.toLowerCase();
+    const alias = LANGUAGE_ALIASES[key];
+    if (alias === '') return null;
+    return (alias && byId.get(alias)) || byName.get(key) || byId.get(key.replace(/[^a-z0-9]/g, '')) || null;
+  };
+  const bar = h('div', { class: 'lang-bar', role: 'img', 'aria-label': 'Language distribution: ' + langs.map(([l, c]) => `${l} ${Math.round(c / total * 100)}%`).join(', ') });
+  const legend = h('ul', { class: 'lang-legend' });
+  for (const [lang, count] of langs) {
+    const color = match(lang)?.color || '#8b949e';
+    const seg = h('span');
+    seg.style.width = (count / total * 100) + '%';
+    seg.style.background = color;
+    bar.append(seg);
+    const dot = h('i');
+    dot.style.background = color;
+    legend.append(h('li', {}, dot, h('span', { text: lang }), h('span', { class: 'muted', text: `${count} repo${count === 1 ? '' : 's'}` })));
+  }
+
+  const addable = langs.map(([l]) => match(l)).filter(Boolean);
+  const addLangs = () => {
+    const have = new Set(store.state.tech.items.map(i => i.id));
+    const fresh = addable.filter(i => !have.has(i.id));
+    if (!fresh.length) { toast('Your top languages are already in the Tech Stack.', 'info'); return; }
+    store.mutate(s => {
+      s.tech.items.push(...fresh.map(techRecord));
+      const sec = s.sections.find(x => x.id === 'tech_stack');
+      if (sec) sec.enabled = true;
+    }, { reason: 'structure' });
+    toast(`Added ${fresh.map(i => i.name).join(', ')} to the Tech Stack.`, 'success', { action: { label: 'Undo', fn: () => store.undo() } });
+  };
+
+  const top = (stats.top_repositories || []).filter(r => r.stars > 0 || stats.top_repositories.length <= 3).slice(0, 3);
+  const addProjects = () => {
+    const have = new Set(store.state.projects.items.map(p => p.name.toLowerCase()));
+    const repos = app.github.repos || [];
+    const fresh = top.filter(r => !have.has(r.name.toLowerCase()));
+    if (!fresh.length) { toast('Those repositories are already in your projects.', 'info'); return; }
+    store.mutate(s => {
+      for (const r of fresh) {
+        const full = repos.find(x => x.name === r.name) || {};
+        s.projects.items.push({ uid: uid(), name: r.name, owner: s.github.username, url: r.url, description: full.description || '', language: r.language || '', stars: r.stars, forks: full.forks || 0 });
+      }
+      const sec = s.sections.find(x => x.id === 'projects');
+      if (sec) sec.enabled = true;
+    }, { reason: 'structure' });
+    toast(`Added ${fresh.length} project${fresh.length === 1 ? '' : 's'}.`, 'success', { action: { label: 'Undo', fn: () => store.undo() } });
+  };
+
+  return h('div', { class: 'stack' },
+    numbers,
+    langs.length ? h('div', { class: 'stack' }, bar, legend) : h('p', { class: 'muted', text: 'No language data in public repositories yet.' }),
+    top.length ? h('div', { class: 'top-repos' }, h('span', { class: 'field-label', text: 'Most-starred' }),
+      ...top.map(r => h('span', { class: 'tag', text: `${r.name} ★ ${fmt(r.stars)}` }))) : null,
+    h('div', { class: 'row-flex' },
+      addable.length ? button('Add top languages to Tech Stack', { cls: 'btn btn-sm btn-outline', icon: 'code-xml', onClick: addLangs }) : null,
+      top.length ? button('Add top repositories to Projects', { cls: 'btn btn-sm btn-outline', icon: 'folder-git-2', onClick: addProjects }) : null),
+    h('p', { class: 'help muted', text: 'Counts come from your public repositories only. The stats cards in your README are rendered separately by the stats provider and may include more.' }));
 }

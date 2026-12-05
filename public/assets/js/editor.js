@@ -200,6 +200,7 @@ document.getElementById('gh-form').addEventListener('submit', async e => {
     const profile = await fetchProfile(username, app.apiBase);
     app.github.profile = profile;
     app.github.repos = null;
+    app.github.stats = null;
     const next = cloneState(app.store.state);
     const filled = applyProfile(next, profile);
     app.store.replace(next);

@@ -3,6 +3,7 @@ import { h, panelHead, card, sectionBar, sortableList, moveItem, button, toast, 
 import { badgeUrl, BADGE_STYLES } from '../markdown/badge-builder.js';
 import { createContext } from '../markdown/section-builder.js';
 import { uid, safeUrl } from '../markdown/markdown-utils.js';
+import { badgeDataUrl, loadLogoPath } from '../badge-renderer.js';
 
 const PRESETS = [
   { label: 'Open to work', message: '', color: '2EA043', logo: 'linkedin', style: 'for-the-badge' },
@@ -28,14 +29,27 @@ export function render(root, app) {
     inputs[key] = el;
     return fieldWrap(label, el, { help: attrs.help });
   };
-  const drawPreview = () => {
+  const remote = h('div', { class: 'badge-remote' });
+  let drawToken = 0;
+  const drawPreview = async () => {
+    const token = ++drawToken;
     const ctx = createContext(store.state, app.runtime);
     const src = badgeUrl(ctx, draft);
-    preview.replaceChildren();
-    if (!src) { preview.append(h('span', { class: 'muted', text: 'Enter a label or message.' })); return; }
-    const img = h('img', { src, alt: 'Badge preview', referrerpolicy: 'no-referrer' });
-    img.addEventListener('error', () => preview.replaceChildren(h('code', { text: src })), { once: true });
-    preview.append(img);
+    if (!src) {
+      preview.replaceChildren(h('span', { class: 'muted', text: 'Enter a label or message.' }));
+      remote.replaceChildren();
+      return;
+    }
+    // Instant local rendering (works offline), then the real Shields.io image for comparison.
+    const logoPath = await loadLogoPath(app.base, draft.logo);
+    if (token !== drawToken) return;
+    preview.replaceChildren(h('img', { src: badgeDataUrl({ ...draft, logoPath }), alt: `Badge preview: ${[draft.label, draft.message].filter(Boolean).join(' ')}` }));
+    clearTimeout(drawPreview.t);
+    drawPreview.t = setTimeout(() => {
+      const img = h('img', { src, alt: 'Badge as rendered by Shields.io', referrerpolicy: 'no-referrer', loading: 'lazy' });
+      img.addEventListener('error', () => remote.replaceChildren(h('span', { class: 'muted', text: 'Shields.io could not be reached — the local preview above is an approximation.' })), { once: true });
+      remote.replaceChildren(h('span', { class: 'muted', text: 'Shields.io:' }), img);
+    }, 500);
   };
 
   const builder = card('Badge builder',
@@ -48,7 +62,7 @@ export function render(root, app) {
       mk('logo', 'Logo', { placeholder: 'Simple Icons slug, e.g. python', help: 'Any slug from simpleicons.org.' }),
       mk('logoColor', 'Logo colour', { placeholder: 'e.g. white' }),
       mk('link', 'Link (optional)', { placeholder: 'https://…', max: 300 })),
-    h('div', { class: 'field' }, h('span', { class: 'field-label', text: 'Preview' }), preview),
+    h('div', { class: 'field' }, h('span', { class: 'field-label', text: 'Preview' }), preview, remote),
     h('div', { class: 'row-flex' },
       button('Add badge', { cls: 'btn btn-primary btn-sm', icon: 'plus', onClick: () => addBadge(draft) }),
       h('span', { class: 'muted', text: 'Presets:' }),
@@ -84,8 +98,15 @@ export function render(root, app) {
     items: store.state.badges.items, label: 'badge', empty: 'No badges yet.',
     renderItem: b => {
       const src = badgeUrl(ctx, b);
-      const thumb = src ? h('img', { src, alt: '', referrerpolicy: 'no-referrer', height: 20 }) : h('span', { class: 'muted', text: 'invalid' });
-      thumb.addEventListener?.('error', () => thumb.replaceWith(h('span', { class: 'muted', text: 'preview unavailable' })), { once: true });
+      let thumb;
+      if (!src) thumb = h('span', { class: 'muted', text: 'invalid' });
+      else if (b.customUrl) {
+        thumb = h('img', { src, alt: '', referrerpolicy: 'no-referrer', height: 20 });
+        thumb.addEventListener('error', () => thumb.replaceWith(h('span', { class: 'muted', text: 'preview unavailable' })), { once: true });
+      } else {
+        thumb = h('img', { src: badgeDataUrl(b), alt: '', height: 20 });
+        loadLogoPath(app.base, b.logo).then(logoPath => { if (logoPath) thumb.src = badgeDataUrl({ ...b, logoPath }); });
+      }
       const name = [b.label, b.message].filter(Boolean).join(': ') || 'Badge';
       return { title: name, titleText: name, sub: thumb };
     },

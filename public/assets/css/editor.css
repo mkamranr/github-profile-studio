@@ -211,3 +211,20 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .help.muted, p.help { font-size: 12.5px; margin: 0; }
 .card > * + * { margin-top: 12px; }
 .card > .card-title + * { margin-top: 0; }
+
+/* Repository insights (Profile panel) */
+.insight-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.insight { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+.insight .icon { width: 16px; height: 16px; color: var(--text-muted); }
+.insight b { font-size: 18px; }
+.insight span { font-size: 12px; color: var(--text-muted); }
+.lang-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--surface-3); }
+.lang-bar span { display: block; height: 100%; }
+.lang-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.lang-legend li { display: flex; align-items: center; gap: 6px; }
+.lang-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.top-repos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+@media (max-width: 760px) { .insight-nums { grid-template-columns: repeat(2, 1fr); } }
+
+.badge-remote { display: flex; align-items: center; gap: 8px; min-height: 24px; font-size: 12px; }
+.badge-remote img { max-height: 28px; }

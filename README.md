@@ -9,7 +9,7 @@
 Pick a template, fetch your public GitHub info, add your tech stack, stats and links,
 watch the live preview, then copy the Markdown or download `README.md`.
 
-[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](#requirements)
+[![PHP 8.2–8.4](https://img.shields.io/badge/PHP-8.2%20%E2%80%93%208.4-777BB4?style=flat-square&logo=php&logoColor=white)](#requirements)
 [![Vanilla JS](https://img.shields.io/badge/JavaScript-vanilla%20ES%20modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#how-it-works)
 [![No build step](https://img.shields.io/badge/build%20step-none-2ea043?style=flat-square)](#how-it-works)
 [![Database optional](https://img.shields.io/badge/database-optional-0969da?style=flat-square&logo=mysql&logoColor=white)](#configuration)
@@ -50,8 +50,9 @@ Switching templates **keeps your content**; only layout and styles change.
 
 ### 🐙 GitHub integration
 Enter a username and your public name, bio, location, company, website, avatar and social links are filled in
-automatically — only into fields you haven't filled yourself. Pick repositories for the project showcase.
-No OAuth, no token required.
+automatically — only into fields you haven't filled yourself. **Repository insights** show your stars, forks and
+language mix, and add your top languages to the tech stack or your most-starred repositories to the showcase in one
+click. No OAuth, no token required.
 
 ### 🛠️ Tech stack — 460+ technologies
 Searchable catalog across 9 categories (languages, frontend, backend, AI/ML & data, databases, cloud & DevOps,
@@ -70,7 +71,7 @@ layouts and per-trophy filtering. Every provider URL is configurable.
 shown as badges, icons or text.
 
 ### 🏷️ Badges, projects & more
-- Shields.io **badge builder** with live preview and presets
+- Shields.io **badge builder** with an instant local preview (works offline) and presets
 - **Project showcase** as a list, table or repository pin cards
 - **Fun components**: typing header, dev quotes, jokes, memes, coding GIFs, greetings
 - **Visitor counter** served by your own server
@@ -125,12 +126,15 @@ GitHub shows a README on your profile when it lives in a **public repository nam
 
 | | |
 |---|---|
-| **PHP** | 8.2, 8.3 or 8.4 with `curl`, `json`, `mbstring` |
+| **PHP** | 8.2, 8.3 or 8.4 with `curl`, `json`, `mbstring` (on older PHP the site shows a clear "needs PHP 8.2" message) |
 | **Web server** | Apache or LiteSpeed (`mod_rewrite` recommended, not required) |
 | **Storage** | A writable `storage/` directory |
 | **Database** | *Optional* — MySQL 8 / MariaDB with `pdo_mysql`, only to keep visitor counts in a database |
 
 ## Deploy on shared hosting
+
+> **Tip:** deploy a [release build](#release-build) — it is the same app with minified JavaScript and CSS, and without
+> the development files (`tests/`, `tools/`, `docs/`).
 
 ### Option A — point a domain at `public/` (recommended)
 
@@ -328,6 +332,20 @@ node tools/build-catalog.mjs /tmp/gps-build/node_modules/simple-icons
 node tools/build-sprite.mjs  /tmp/gps-build/node_modules/lucide-static
 ```
 
+## Release build
+
+The repository keeps readable source. To produce a smaller production package with every JS and CSS file minified
+(about 21% less JavaScript and 11% less CSS after gzip):
+
+```bash
+npm install esbuild --prefix /tmp/gps-build
+node tools/build-release.mjs /tmp/gps-build/node_modules/esbuild
+# → release/github-profile-studio/ and release/github-profile-studio.zip
+```
+
+Each file is minified on its own, so module imports and paths are unchanged and no bundler is involved. Local config,
+runtime data and development folders are left out.
+
 ## Testing
 
 ```bash
@@ -341,6 +359,12 @@ bash tests/api-smoke.sh http://localhost:8000
 
 The engine tests cover escaping, URL safety, section ordering, empty-section handling, provider priority and
 performance (a typical profile generates in well under 50 ms).
+
+PHP compatibility is checked with [PHPCompatibility](https://github.com/PHPCompatibility/PHPCompatibility):
+
+```bash
+phpcs --standard=PHPCompatibility --runtime-set testVersion 8.2- --extensions=php app public config.example.php
+```
 
 ## Privacy & security
 
