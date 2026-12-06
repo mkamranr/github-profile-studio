@@ -11,9 +11,7 @@ function base_path(): string
 {
     static $base = null;
     if ($base === null) {
-        $dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
-        $dir = preg_replace('#/(admin|api)$#', '', rtrim($dir, '/')) ?? '';
-        $base = rtrim($dir, '/') . '/';
+        $base = \App\Helpers\Security::publicPath();
     }
     return $base;
 }

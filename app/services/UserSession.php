@@ -55,9 +55,7 @@ final class UserSession
     /** Site root path (works when installed in a sub-folder or under /public). */
     public static function cookiePath(): string
     {
-        $dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
-        $dir = preg_replace('#/(api|auth|admin)$#', '', rtrim($dir, '/')) ?? '';
-        return rtrim($dir, '/') . '/';
+        return \App\Helpers\Security::publicPath();
     }
 
     public static function user(): ?array

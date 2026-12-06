@@ -108,7 +108,7 @@ final class AdminController
         header('Cache-Control: no-store, max-age=0');
         header('X-Robots-Tag: noindex, nofollow');
         header('Content-Type: text/html; charset=utf-8');
-        $path = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/admin/index.php')), '/') . '/';
+        $path = \App\Helpers\Security::publicPath() . 'admin/';
         AdminAuth::start($path);
     }
 

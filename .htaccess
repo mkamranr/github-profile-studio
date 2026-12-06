@@ -11,6 +11,8 @@ DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Serve everything from public/ without showing it in the address
+    # (old links that still show /public/ are redirected by public/.htaccess).
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
