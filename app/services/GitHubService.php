@@ -14,8 +14,24 @@ use RuntimeException;
 final class GitHubService
 {
     private const ALLOWED_HOSTS = ['api.github.com'];
+    private const RAW_HOST = 'raw.githubusercontent.com';
 
-    public function __construct(private CacheService $cache = new CacheService())
+    /**
+     * Dependency and build files read by scan(), in priority order. Only these
+     * names are ever fetched, and only from the repository's root.
+     */
+    public const MANIFESTS = [
+        'package.json', 'requirements.txt', 'pyproject.toml', 'Pipfile', 'environment.yml', 'composer.json', 'go.mod',
+        'Cargo.toml', 'Gemfile', 'pubspec.yaml', 'pom.xml', 'build.gradle', 'build.gradle.kts', 'mix.exs', 'deno.json',
+        'docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', 'Dockerfile',
+    ];
+    private const MAX_MANIFESTS_PER_REPO = 6;
+    private const MAX_MANIFEST_BYTES = 65536;
+
+    /**
+     * @param \Closure|null $transport Test seam: fn(string $url, array $headers): array{status:int, body:string, headers:array}
+     */
+    public function __construct(private CacheService $cache = new CacheService(), private ?\Closure $transport = null)
     {
     }
 
@@ -118,6 +134,162 @@ final class GitHubService
     }
 
     /**
+     * Reads what a user's public repositories are built with, for the editor's
+     * "Auto-detect from GitHub". Lists the root of the most recently pushed
+     * original repositories (one API call each) and fetches only known
+     * dependency files from raw.githubusercontent.com, which does not count
+     * against the REST API limit. Detection itself happens in the browser.
+     *
+     * @return array{username: string, scanned: int, eligible: int, partial: bool, repos: array}
+     */
+    public function scan(string $username): array
+    {
+        $ttl = (int) Config::get('github.cache_ttl.scan', 21600);
+        $cached = $this->cache->get('github/scan', strtolower($username));
+        if (is_array($cached)) {
+            return $cached + ['_cache' => 'hit'];
+        }
+        $hasToken = (string) Config::get('github.token', '') !== '';
+        $max = (int) Config::get($hasToken ? 'github.scan.max_repos_with_token' : 'github.scan.max_repos', $hasToken ? 30 : 12);
+        $max = max(1, min(60, $max));
+
+        $all = $this->repositories($username, 1, 100, 'pushed')['items'];
+        $eligible = self::eligibleRepos($all, $username);
+        $u = rawurlencode($username);
+        $repos = [];
+        $wanted = [];
+        $partial = false;
+        foreach ($eligible as $i => $r) {
+            $entry = [
+                'name' => $r['name'], 'description' => $r['description'], 'url' => $r['url'], 'homepage' => $r['homepage'],
+                'language' => $r['language'], 'topics' => $r['topics'], 'stars' => $r['stars'], 'forks' => $r['forks'],
+                'pushed_at' => $r['updated_at'], 'scanned' => false, 'files' => [], 'manifests' => [],
+            ];
+            if ($i < $max && !$partial) {
+                try {
+                    $list = $this->request('/repos/' . $u . '/' . rawurlencode($r['name']) . '/contents/', 'github/contents', strtolower($r['full_name'] ?: $username . '/' . $r['name']), $ttl);
+                    $entry['scanned'] = true;
+                    $taken = 0;
+                    foreach (is_array($list['body']) ? array_slice($list['body'], 0, 400) : [] as $f) {
+                        if (!is_array($f) || !isset($f['name']) || !is_string($f['name'])) {
+                            continue;
+                        }
+                        $isDir = ($f['type'] ?? '') === 'dir';
+                        $entry['files'][] = $f['name'] . ($isDir ? '/' : '');
+                        if (!$isDir && in_array($f['name'], self::MANIFESTS, true) && (int) ($f['size'] ?? 0) <= 512 * 1024 && $taken < self::MAX_MANIFESTS_PER_REPO) {
+                            $branch = $r['default_branch'] !== '' ? $r['default_branch'] : 'HEAD';
+                            $wanted[] = [count($repos), $f['name'], 'https://' . self::RAW_HOST . '/' . $u . '/' . rawurlencode($r['name']) . '/' . rawurlencode($branch) . '/' . rawurlencode($f['name'])];
+                            $taken++;
+                        }
+                    }
+                } catch (GitHubException $e) {
+                    if ($e->errorCode === 'rate_limited') {
+                        $partial = true; // keep what we have; the browser falls back to languages and topics for the rest
+                    }
+                    // An empty or unreadable repository is simply skipped.
+                }
+            }
+            $repos[] = $entry;
+        }
+
+        $bodies = $this->fetchRaw(array_column($wanted, 2));
+        foreach ($wanted as $k => [$idx, $name]) {
+            if (isset($bodies[$k])) {
+                $repos[$idx]['manifests'][$name] = mb_strcut($bodies[$k], 0, self::MAX_MANIFEST_BYTES, 'UTF-8');
+            }
+        }
+
+        $result = [
+            'username' => $username,
+            'scanned'  => count(array_filter($repos, static fn ($r) => $r['scanned'])),
+            'eligible' => count($repos),
+            'partial'  => $partial,
+            'repos'    => $repos,
+        ];
+        $this->cache->set('github/scan', strtolower($username), $result, $partial ? min($ttl, 600) : $ttl);
+        return $result + ['_cache' => 'miss'];
+    }
+
+    /**
+     * Original, active repositories, most recently pushed first. Forks, archived
+     * repositories and the profile repository (named like the user) are left out.
+     * @return list<array>
+     */
+    public static function eligibleRepos(array $repos, string $username): array
+    {
+        $list = array_values(array_filter($repos, static fn ($r) => !$r['fork'] && !$r['archived'] && strcasecmp($r['name'], $username) !== 0));
+        usort($list, static fn ($a, $b) => strcmp($b['updated_at'], $a['updated_at']));
+        return $list;
+    }
+
+    /**
+     * Fetches files from raw.githubusercontent.com in parallel. Missing files and
+     * errors are left out of the result.
+     * @param list<string> $urls
+     * @return array<int, string>
+     */
+    private function fetchRaw(array $urls): array
+    {
+        $out = [];
+        $headers = ['User-Agent: ' . Config::get('github.user_agent', 'GitHubProfileStudio/1.0')];
+        foreach ($urls as $k => $url) {
+            if (parse_url($url, PHP_URL_SCHEME) !== 'https' || parse_url($url, PHP_URL_HOST) !== self::RAW_HOST) {
+                unset($urls[$k]);
+            }
+        }
+        if (!$urls) {
+            return [];
+        }
+        if ($this->transport) {
+            foreach ($urls as $k => $url) {
+                $res = ($this->transport)($url, $headers);
+                if ($res['status'] === 200) {
+                    $out[$k] = (string) $res['body'];
+                }
+            }
+            return $out;
+        }
+        if (!function_exists('curl_multi_init')) {
+            return [];
+        }
+        $mh = curl_multi_init();
+        $handles = [];
+        foreach ($urls as $k => $url) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_HTTPHEADER     => $headers,
+                CURLOPT_TIMEOUT        => 6,
+                CURLOPT_CONNECTTIMEOUT => 4,
+                CURLOPT_FOLLOWLOCATION => false,
+                CURLOPT_PROTOCOLS      => CURLPROTO_HTTPS,
+                CURLOPT_MAXFILESIZE    => 512 * 1024,
+            ]);
+            curl_multi_add_handle($mh, $ch);
+            $handles[$k] = $ch;
+        }
+        $deadline = microtime(true) + 12;
+        do {
+            $status = curl_multi_exec($mh, $running);
+            if ($running) {
+                curl_multi_select($mh, 0.5);
+            }
+        } while ($running && $status === CURLM_OK && microtime(true) < $deadline);
+        foreach ($handles as $k => $ch) {
+            if ((int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE) === 200) {
+                $body = curl_multi_getcontent($ch);
+                if (is_string($body)) {
+                    $out[$k] = $body;
+                }
+            }
+            curl_multi_remove_handle($mh, $ch);
+            curl_close($ch);
+        }
+        curl_multi_close($mh);
+        return $out;
+    }
+
+    /**
      * Performs a cached GET with ETag revalidation.
      * @return array{body: mixed, cache: string}
      */
@@ -180,6 +352,9 @@ final class GitHubService
     /** @return array{status: int, body: string, headers: array<string,string>} */
     private function http(string $url, array $headers): array
     {
+        if ($this->transport) {
+            return ($this->transport)($url, $headers);
+        }
         if (!function_exists('curl_init')) {
             throw new RuntimeException('The PHP cURL extension is required.');
         }
@@ -251,6 +426,7 @@ final class GitHubService
             'archived'    => (bool) ($r['archived'] ?? false),
             'topics'      => array_values(array_filter((array) ($r['topics'] ?? []), 'is_string')),
             'updated_at'  => (string) ($r['pushed_at'] ?? $r['updated_at'] ?? ''),
+            'default_branch' => (string) ($r['default_branch'] ?? ''),
         ];
     }
 }

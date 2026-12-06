@@ -78,11 +78,25 @@ final class GitHubController
         }
     }
 
-    private function guard(): string
+    /** What the user's public repositories are built with (see GitHubService::scan). */
+    public function scan(): never
+    {
+        $username = $this->guard('scan');
+        try {
+            $data = $this->github->scan($username);
+            $cache = $data['_cache'];
+            unset($data['_cache']);
+            Response::ok($data, 600, ['cache' => $cache]);
+        } catch (GitHubException $e) {
+            $this->fail($e);
+        }
+    }
+
+    private function guard(string $bucket = 'github'): string
     {
         Response::methodGuard();
-        $rl = $this->limiter->hit('github');
-        $this->limiter->sendHeaders($rl, 'github');
+        $rl = $this->limiter->hit($bucket);
+        $this->limiter->sendHeaders($rl, $bucket);
         if (!$rl['allowed']) {
             Response::error('rate_limited', 'Too many requests. Please wait a minute and try again.', 429);
         }

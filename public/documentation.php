@@ -15,6 +15,7 @@ page_header(['title' => 'Documentation', 'active' => 'docs', 'description' => 'H
     <a href="#publish">Publish on GitHub</a>
     <a href="#editor">Using the editor</a>
     <a href="#import">Importing a README</a>
+    <a href="#autodetect">Auto-detect from GitHub</a>
     <a href="#sharing">Sharing a layout</a>
     <a href="#optional">Optional features</a>
     <a href="#languages">Languages</a>
@@ -56,6 +57,16 @@ page_header(['title' => 'Documentation', 'active' => 'docs', 'description' => 'H
     <h2 id="import">Importing a README</h2>
     <p>Already have a profile README? Open <strong>Import README</strong> in the editor and either fetch it from GitHub, upload the file or paste the Markdown. Press <strong>Analyse</strong> to see what was recognised — header, About bullets, tech stack, social and donation links, stats and trophies, projects and badges — untick anything you don't want, then choose <strong>Replace my profile</strong> or <strong>Merge into my profile</strong>.</p>
     <p>Anything the importer can't map (free text, unusual images) is kept as a custom section, so nothing is lost. Every import can be undone.</p>
+
+    <h2 id="autodetect">Auto-detect from GitHub</h2>
+    <p>Enter your username, press <strong>Fetch Profile</strong>, then choose <strong>Auto-detect</strong> (in the message that appears, or at the top of the <strong>Tech Stack</strong> panel). The app reads your most recently updated public repositories — forks and archived ones are skipped — and looks at:</p>
+    <ul>
+      <li><strong>Dependency files</strong> such as <code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>, <code>composer.json</code>, <code>go.mod</code>, <code>Cargo.toml</code>, <code>Gemfile</code>, <code>pom.xml</code>, Gradle files, <code>pubspec.yaml</code>, <code>Dockerfile</code> and Compose files.</li>
+      <li><strong>Config files</strong> in the repository root, for example <code>next.config.js</code>, <code>tsconfig.json</code>, <code>vercel.json</code> or Terraform files.</li>
+      <li>Each repository's <strong>main language</strong> and <strong>topics</strong>, and the tech already listed in your current profile README.</li>
+    </ul>
+    <p>You get a list of suggestions, each with its evidence and a strength (<em>Strong match</em>, <em>Likely</em>, <em>Weak match</em>). Strong and likely matches start ticked; build tools such as ESLint need more evidence and appear under <em>Weaker matches</em>. The same dialog suggests featured projects, social links from your profile, bio and README, and a "currently working on" line. Untick anything you don't want and press <strong>Apply selected</strong> — it is one step you can undo. Fields you have already filled in are never overwritten.</p>
+    <p>Only public data is read. Your repositories' code is not downloaded — just the root file list and the dependency files above.</p>
 
     <h2 id="sharing">Sharing a layout</h2>
     <p>Under <strong>Templates → Share your layout</strong> you can create a link to your current design: section order, headings, header style, badge styles and themes. Your name, links, text and username are never part of the link. Whoever opens it is asked before anything changes, and their own content is kept.</p>
@@ -101,7 +112,7 @@ page_header(['title' => 'Documentation', 'active' => 'docs', 'description' => 'H
     <ul>
       <li>No accounts, no analytics, no third-party tracking scripts.</li>
       <li>Your README content stays in your browser and is never sent to this server.</li>
-      <li>Fetching a profile sends only the username to this server, which asks GitHub's public API.</li>
+      <li>Fetching a profile sends only the username to this server, which asks GitHub's public API. Auto-detect works the same way and reads only public file lists and dependency files.</li>
       <li>The visitor counter stores a number per username. If daily de-duplication is enabled, it stores a salted one-way hash per day — never a raw IP address.</li>
       <li>The preview loads images (badges, stats cards) from the providers your README uses, as GitHub itself would.</li>
       <li>If the site owner enabled GitHub sign-in, a session cookie is set only after you sign in or use an optional feature; your GitHub token stays on the server. If AI suggestions are enabled, only the text you choose to improve is sent to the configured AI service.</li>

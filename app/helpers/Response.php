@@ -16,7 +16,7 @@ final class Response
             // Scripts and styles come only from this origin. README images in the
             // live preview may come from any HTTPS host (stats cards, badges…).
             header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; "
-                . "img-src 'self' https: data: blob:; connect-src 'self' https://api.github.com; "
+                . "img-src 'self' https: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; "
                 . "font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
         }
     }

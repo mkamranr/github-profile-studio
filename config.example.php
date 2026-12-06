@@ -24,7 +24,9 @@ return [
         // Never sent to browsers. Leave empty for unauthenticated access.
         'token'      => '',
         'timeout'    => 8,
-        'cache_ttl'  => ['profile' => 900, 'repositories' => 900, 'statistics' => 1800],
+        'cache_ttl'  => ['profile' => 900, 'repositories' => 900, 'statistics' => 1800, 'scan' => 21600],
+        // Auto-detect from GitHub: how many recently pushed repositories to read (one API call each).
+        'scan'       => ['max_repos' => 12, 'max_repos_with_token' => 30],
     ],
 
     'visitor' => [
@@ -97,6 +99,7 @@ return [
     'rate_limits' => [
         // [max requests, window in seconds] per client
         'github'  => [30, 60],
+        'scan'    => [10, 600],   // Auto-detect scans
         'visitor' => [120, 60],
         'admin_login' => [5, 900],
         'ai'          => [10, 600],

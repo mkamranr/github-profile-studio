@@ -61,6 +61,14 @@ automatically — only into fields you haven't filled yourself. **Repository ins
 language mix, and add your top languages to the tech stack or your most-starred repositories to the showcase in one
 click. No OAuth, no token required.
 
+### 🔍 Auto-detect from GitHub
+One click reads your public repositories and suggests your tech stack — from dependency files (`package.json`,
+`requirements.txt`, `composer.json`, `go.mod`, `Cargo.toml`, `pom.xml`, Gradle, `pubspec.yaml`, Docker and Compose
+files and more), root config files (`next.config.js`, `vercel.json`, `*.tf`…), main languages and topics. It also
+suggests featured projects, social links found in your profile, bio and current README, and a "currently working on"
+line. Every suggestion shows its evidence (*"Dependency: next (shop/package.json)"*) and a strength; you tick what you
+want and apply it as one undoable step. Forks, archived repositories and anything you already filled in are left alone.
+
 ### 🛠️ Tech stack — 460+ technologies
 Searchable catalog across 9 categories (languages, frontend, backend, AI/ML & data, databases, cloud & DevOps,
 mobile, testing, tools) with local icons, popular and recent lists, drag-and-drop ordering, and three display
@@ -208,10 +216,11 @@ optional — the app runs with no config file at all.
 | `app.url` | *auto-detected* | Public base URL, used in visitor-counter links |
 | `app.env` | `production` | `development` shows PHP errors; `production` only logs them |
 | `github.token` | *empty* | Optional server-side token: 60 → 5,000 API requests/hour |
+| `github.scan.max_repos` | `12` (`30` with a token) | Repositories read by Auto-detect, most recently pushed first |
 | `visitor.driver` | `file` | `file` (no database), `mysql` or `disabled` |
 | `visitor.count_policy` | `every_request` | or `daily_unique` (salted daily hash per visitor) |
 | `visitor.hash_salt` | *random per install* | Secret salt for visitor hashes |
-| `rate_limits.*` | `github` 30/min · `visitor` 120/min · `admin_login` 5/15 min | `[max, seconds]` per client |
+| `rate_limits.*` | `github` 30/min · `scan` 10/10 min · `visitor` 120/min · `admin_login` 5/15 min | `[max, seconds]` per client |
 | `admin.*` | disabled | See [Admin panel](#admin-panel) |
 | `github_oauth.*` · `accounts.*` · `ai.*` | disabled | See [Optional features](#optional-features) |
 
@@ -332,8 +341,13 @@ GitHub token and admin password can only be changed in `config.php`.
 
 - **The README is built entirely in the browser.** Each section (header, about, tech stack, stats…) has its own small
   builder that returns a Markdown string; the engine joins enabled sections in your chosen order and skips empty ones.
-- **The server is deliberately thin.** It proxies public GitHub data (and can only ever contact `api.github.com`),
+- **The server is deliberately thin.** It proxies public GitHub data (and can only ever contact `api.github.com`,
+  plus `raw.githubusercontent.com` for the fixed list of dependency files Auto-detect reads),
   serves the visitor-counter SVG, and hosts the optional admin panel.
+- **Auto-detect has two halves.** The server lists the root of up to 12 recently pushed repositories (one API call
+  each, cached for 6 hours) and fetches only known dependency files from `raw.githubusercontent.com`, which doesn't
+  count against the API limit. Recognising technologies (`public/assets/js/detect.js`) happens in the browser, and if
+  the server can't help — static hosting, or a rate limit — a smaller scan of 6 repositories runs in the browser.
 - **No build step.** Plain ES modules loaded by the browser; editor panels are lazy-loaded with `import()`.
   Node.js is used only by optional build-time scripts in `tools/`.
 - **Static catalogs.** Technologies, templates and platforms are JSON files in `public/data/` — no database queries.
@@ -380,6 +394,7 @@ All endpoints are `GET`-only, validate every parameter, reject request bodies, a
 | `/api/visitor-counter.php?username=` | Profile-views badge (SVG) — see below |
 | `/api/icon.php?slug=&color=` | Bundled Simple Icons SVG, recoloured |
 | `/api/github-readme.php?username=` | The user's current profile README as Markdown (for import) |
+| `/api/github-scan.php?username=` | Root files and dependency files of recent original repositories, for Auto-detect (cached 6 hours) |
 | `/api/health.php` | Health status (no paths or credentials) |
 | `/api/me.php` | Which optional features are on, who is signed in, CSRF token |
 | `/auth/github.php` · `/auth/callback.php` | GitHub sign-in *(optional)* |
@@ -446,8 +461,12 @@ runtime data and development folders are left out.
 ## Testing
 
 ```bash
-# Markdown engine unit tests (Node 18+)
+# Markdown engine and Auto-detect unit tests (Node 18+)
 node tests/markdown-engine.test.mjs
+node tests/detect.test.mjs
+
+# Repository scan against a fake GitHub (no network needed)
+php tests/github-scan.test.php
 
 # API & security smoke tests against a running server
 php -S localhost:8000 -t public public/router.php &

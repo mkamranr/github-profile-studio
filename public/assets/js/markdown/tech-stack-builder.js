@@ -1,46 +1,7 @@
-/** Technology stack section: badges, icons or plain names, optionally grouped by category. */
-import { shieldsBadge, img, hex } from './markdown-utils.js';
-import { section, headingFor, heading } from './section-builder.js';
-import { simpleIconUrl } from './social-builder.js';
+import{shieldsBadge as m,img as c,hex as a}from"./markdown-utils.js";import{section as h,headingFor as g,heading as p}from"./section-builder.js";import{simpleIconUrl as u}from"./social-builder.js";function f(n,l){const e=n.state.tech,s=Math.min(80,Math.max(16,+e.iconSize||40));return e.style==="names"?l.map(o=>"`"+o.name.replace(/`/g,"'")+"`").join(" \xB7 "):l.map(o=>{const r=()=>c(m({base:n.providers.shields,label:o.name,color:o.color,logo:o.logo||"",style:e.badgeStyle||"for-the-badge"}),o.name);if(e.style==="icons"&&o.logo){const i=e.iconSource==="self"&&n.providers.self?`${n.providers.self}/api/icon.php?slug=${encodeURIComponent(o.logo)}&color=${e.iconColor==="white"?"ffffff":e.iconColor==="custom"?a(e.customColor,"ffffff"):a(o.color,"555555")}`:u(n,o.logo,o.color,e.iconColor,e.customColor);return c(i,o.name,{width:s,height:s})}return r()}).filter(Boolean).join(e.style==="icons"?`&nbsp;
+`:`
+`)}export function buildTechStack(n){const l=n.state.tech,e=(l.items||[]).filter(t=>t&&t.name);if(!e.length)return"";let s;if(l.group){const t=new Map;for(const o of e){const r=o.category||"other";t.has(r)||t.set(r,[]),t.get(r).push(o)}s=[...t.entries()].map(([o,r])=>{const i=n.categories[o]||"Other";return`${p(i,n,4)}
 
-function renderItems(ctx, items) {
-  const t = ctx.state.tech;
-  const size = Math.min(80, Math.max(16, +t.iconSize || 40));
-  if (t.style === 'names') {
-    return items.map(i => '`' + i.name.replace(/`/g, "'") + '`').join(' · ');
-  }
-  const out = items.map(i => {
-    const badge = () => img(shieldsBadge({ base: ctx.providers.shields, label: i.name, color: i.color, logo: i.logo || '', style: t.badgeStyle || 'for-the-badge' }), i.name);
-    if (t.style === 'icons' && i.logo) {
-      const src = t.iconSource === 'self' && ctx.providers.self
-        ? `${ctx.providers.self}/api/icon.php?slug=${encodeURIComponent(i.logo)}&color=${t.iconColor === 'white' ? 'ffffff' : t.iconColor === 'custom' ? hex(t.customColor, 'ffffff') : hex(i.color, '555555')}`
-        : simpleIconUrl(ctx, i.logo, i.color, t.iconColor, t.customColor);
-      return img(src, i.name, { width: size, height: size });
-    }
-    return badge(); // icons requested but no logo available: fall back to a text badge
-  });
-  return out.filter(Boolean).join(t.style === 'icons' ? '&nbsp;\n' : '\n');
-}
+${f(n,r)}`}).join(`
 
-export function buildTechStack(ctx) {
-  const t = ctx.state.tech;
-  const items = (t.items || []).filter(i => i && i.name);
-  if (!items.length) return '';
-  let body;
-  if (t.group) {
-    const groups = new Map();
-    for (const i of items) {
-      const key = i.category || 'other';
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(i);
-    }
-    body = [...groups.entries()].map(([cat, list]) => {
-      const name = ctx.categories[cat] || 'Other';
-      return `${heading(name, ctx, 4)}\n\n${renderItems(ctx, list)}`;
-    }).join('\n\n');
-  } else {
-    body = renderItems(ctx, items);
-  }
-  return section(ctx, headingFor(ctx, 'tech_stack'), body);
-}
-
+`)}else s=f(n,e);return h(n,g(n,"tech_stack"),s)}

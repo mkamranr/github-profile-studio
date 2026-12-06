@@ -1,99 +1,10 @@
-/** Custom Sections panel: user-defined headings with raw Markdown, image and links. */
-import { h, panelHead, card, button, toast, confirmDialog, fieldWrap } from '../components.js';
-import { newCustomSection } from '../state-defaults.js';
-import { safeUrl } from '../markdown/markdown-utils.js';
+import{h as e,panelHead as C,card as $,button as k,toast as v,confirmDialog as L,fieldWrap as u}from"../components.js";import{newCustomSection as A}from"../state-defaults.js";import{safeUrl as w}from"../markdown/markdown-utils.js";const y={"Featured Projects":`- **Project One** \u2014 what it does and why it matters.
+- **Project Two** \u2014 a short, specific description.`,"Current Projects":`- \u{1F6A7} Building \u2026
+- \u{1F52C} Experimenting with \u2026`,"Open Source Contributions":`- Contributed X to [project](https://github.com/org/project)
+- Maintainer of \u2026`,"Work Experience":`**Job Title** \xB7 Company \xB7 2022 \u2013 present  
+What you built and the impact it had.
 
-const STARTERS = {
-  'Featured Projects': '- **Project One** — what it does and why it matters.\n- **Project Two** — a short, specific description.',
-  'Current Projects': '- 🚧 Building …\n- 🔬 Experimenting with …',
-  'Open Source Contributions': '- Contributed X to [project](https://github.com/org/project)\n- Maintainer of …',
-  'Work Experience': '**Job Title** · Company · 2022 – present  \nWhat you built and the impact it had.\n\n**Previous Role** · Company · 2019 – 2022',
-  'Education': '**B.Sc. Computer Science** · University · 2015 – 2019',
-  'Certifications': '- AWS Certified Solutions Architect – Associate (2024)\n- …',
-  'Achievements': '- 🥇 Won …\n- 🎤 Spoke at …',
-  'Publications': '- *Paper title* — Venue, 2024. [PDF](https://example.com)',
-  'Interests': 'Outside of code I enjoy …',
-  'Contact Information': '📫 Email: you@example.com  \n💼 LinkedIn: …',
-};
-
-export function render(root, app) {
-  const { store } = app;
-  const list = store.state.custom;
-  root.append(panelHead('Custom Sections', 'Add any section you like. Content is raw Markdown, so anything GitHub supports works.'));
-
-  const add = heading => {
-    if (store.state.custom.length >= 20) { toast('Up to 20 custom sections.', 'info'); return; }
-    const c = newCustomSection(heading);
-    c.content = STARTERS[heading] || '';
-    store.mutate(s => {
-      s.custom.push(c);
-      const footer = s.sections.findIndex(x => x.id === 'footer');
-      s.sections.splice(footer >= 0 ? footer : s.sections.length, 0, { id: 'custom:' + c.uid, enabled: true });
-    }, { reason: 'structure' });
-    toast(`"${heading}" added — reorder it under Sections.`);
-  };
-
-  root.append(card('Add a section',
-    h('div', { class: 'suggestions' }, Object.keys(STARTERS).map(k => h('button', { type: 'button', text: '+ ' + k, on: { click: () => add(k) } }))),
-    h('div', {}, button('Blank section', { cls: 'btn btn-sm btn-primary', icon: 'plus', onClick: () => add('New Section') }))));
-
-  if (!list.length) {
-    root.append(h('div', { class: 'empty', text: 'No custom sections yet.' }));
-    return;
-  }
-
-  list.forEach((c, i) => {
-    const sec = store.state.sections.find(x => x.id === 'custom:' + c.uid);
-    const base = `custom.${i}`;
-    const inp = (key, { validate, ...attrs }) => {
-      const el = h('input', { type: 'text', value: c[key] || '', ...attrs });
-      el.addEventListener('input', () => {
-        store.set(`${base}.${key}`, el.value, { coalesce: `${base}.${key}` });
-        if (validate) el.setAttribute('aria-invalid', String(!!el.value && !validate(el.value)));
-      });
-      return el;
-    };
-    const ta = h('textarea', { class: 'code', rows: 8, maxlength: 20000, spellcheck: 'true', 'aria-label': 'Markdown content' });
-    ta.value = c.content || '';
-    ta.addEventListener('input', () => store.set(`${base}.content`, ta.value, { coalesce: `${base}.content` }));
-
-    const enabled = h('input', { type: 'checkbox', checked: !!sec?.enabled });
-    enabled.addEventListener('change', () => store.mutate(s => { const x = s.sections.find(y => y.id === 'custom:' + c.uid); if (x) x.enabled = enabled.checked; }));
-
-    const links = (c.links || []).map((l, j) => h('div', { class: 'grid-2' },
-      fieldWrap('Link text', linkInput(store, `${base}.links.${j}.label`, l.label, 'Label')),
-      fieldWrap('URL', linkInput(store, `${base}.links.${j}.url`, l.url, 'https://…', true))));
-
-    root.append(h('section', { class: 'card' },
-      h('div', { class: 'row-flex' },
-        h('strong', { text: c.heading || 'Untitled section' }),
-        h('span', { class: 'spacer' }),
-        h('label', { class: 'switch' }, enabled, h('span', { class: 'track' }), h('span', { text: 'Visible' })),
-        button('', { cls: 'btn btn-ghost btn-sm btn-icon btn-danger', icon: 'trash-2', ariaLabel: `Delete ${c.heading || 'section'}`, onClick: async () => {
-          if (!(await confirmDialog(`Delete "${c.heading || 'Untitled section'}"? You can undo this.`, { okLabel: 'Delete', danger: true }))) return;
-          store.mutate(s => {
-            s.custom = s.custom.filter(x => x.uid !== c.uid);
-            s.sections = s.sections.filter(x => x.id !== 'custom:' + c.uid);
-          }, { reason: 'structure' });
-          toast('Section deleted.', 'info', { action: { label: 'Undo', fn: () => store.undo() } });
-        } })),
-      h('div', { class: 'stack mt' },
-        fieldWrap('Heading', inp('heading', { maxlength: 120, placeholder: 'Section heading (emoji welcome)' })),
-        fieldWrap('Content (Markdown)', ta, { help: 'Supports headings, lists, links, tables, code blocks and GitHub-supported HTML.' }),
-        h('div', { class: 'grid-2' },
-          fieldWrap('Image URL (optional)', inp('image', { type: 'url', maxlength: 600, placeholder: 'https://…', validate: v => safeUrl(v) })),
-          fieldWrap('Image width (optional)', inp('imageWidth', { maxlength: 5, placeholder: 'e.g. 400 or 60%' }))),
-        links.length ? h('div', { class: 'stack' }, h('span', { class: 'field-label', text: 'Links' }), links) : null,
-        h('div', {}, button('Add link', { cls: 'btn btn-sm btn-outline', icon: 'link', onClick: () => store.mutate(s => { s.custom[i].links.push({ label: '', url: '' }); }, { reason: 'structure' }) })))));
-  });
-}
-
-function linkInput(store, path, value, placeholder, isUrl = false) {
-  const el = h('input', { type: isUrl ? 'url' : 'text', value: value || '', placeholder, maxlength: isUrl ? 300 : 80 });
-  el.addEventListener('input', () => {
-    store.set(path, el.value, { coalesce: path });
-    if (isUrl) el.setAttribute('aria-invalid', String(!!el.value && !safeUrl(el.value, { allowMailto: true })));
-  });
-  return el;
-}
-
+**Previous Role** \xB7 Company \xB7 2019 \u2013 2022`,Education:"**B.Sc. Computer Science** \xB7 University \xB7 2015 \u2013 2019",Certifications:`- AWS Certified Solutions Architect \u2013 Associate (2024)
+- \u2026`,Achievements:`- \u{1F947} Won \u2026
+- \u{1F3A4} Spoke at \u2026`,Publications:"- *Paper title* \u2014 Venue, 2024. [PDF](https://example.com)",Interests:"Outside of code I enjoy \u2026","Contact Information":`\u{1F4EB} Email: you@example.com  
+\u{1F4BC} LinkedIn: \u2026`};export function render(a,m){const{store:i}=m,h=i.state.custom;a.append(C("Custom Sections","Add any section you like. Content is raw Markdown, so anything GitHub supports works."));const c=t=>{if(i.state.custom.length>=20){v("Up to 20 custom sections.","info");return}const l=A(t);l.content=y[t]||"",i.mutate(r=>{r.custom.push(l);const o=r.sections.findIndex(p=>p.id==="footer");r.sections.splice(o>=0?o:r.sections.length,0,{id:"custom:"+l.uid,enabled:!0})},{reason:"structure"}),v(`"${t}" added \u2014 reorder it under Sections.`)};if(a.append($("Add a section",e("div",{class:"suggestions"},Object.keys(y).map(t=>e("button",{type:"button",text:"+ "+t,on:{click:()=>c(t)}}))),e("div",{},k("Blank section",{cls:"btn btn-sm btn-primary",icon:"plus",onClick:()=>c("New Section")})))),!h.length){a.append(e("div",{class:"empty",text:"No custom sections yet."}));return}h.forEach((t,l)=>{const r=i.state.sections.find(n=>n.id==="custom:"+t.uid),o=`custom.${l}`,p=(n,{validate:s,...f})=>{const d=e("input",{type:"text",value:t[n]||"",...f});return d.addEventListener("input",()=>{i.set(`${o}.${n}`,d.value,{coalesce:`${o}.${n}`}),s&&d.setAttribute("aria-invalid",String(!!d.value&&!s(d.value)))}),d},b=e("textarea",{class:"code",rows:8,maxlength:2e4,spellcheck:"true","aria-label":"Markdown content"});b.value=t.content||"",b.addEventListener("input",()=>i.set(`${o}.content`,b.value,{coalesce:`${o}.content`}));const g=e("input",{type:"checkbox",checked:!!r?.enabled});g.addEventListener("change",()=>i.mutate(n=>{const s=n.sections.find(f=>f.id==="custom:"+t.uid);s&&(s.enabled=g.checked)}));const x=(t.links||[]).map((n,s)=>e("div",{class:"grid-2"},u("Link text",S(i,`${o}.links.${s}.label`,n.label,"Label")),u("URL",S(i,`${o}.links.${s}.url`,n.url,"https://\u2026",!0))));a.append(e("section",{class:"card"},e("div",{class:"row-flex"},e("strong",{text:t.heading||"Untitled section"}),e("span",{class:"spacer"}),e("label",{class:"switch"},g,e("span",{class:"track"}),e("span",{text:"Visible"})),k("",{cls:"btn btn-ghost btn-sm btn-icon btn-danger",icon:"trash-2",ariaLabel:`Delete ${t.heading||"section"}`,onClick:async()=>{await L(`Delete "${t.heading||"Untitled section"}"? You can undo this.`,{okLabel:"Delete",danger:!0})&&(i.mutate(n=>{n.custom=n.custom.filter(s=>s.uid!==t.uid),n.sections=n.sections.filter(s=>s.id!=="custom:"+t.uid)},{reason:"structure"}),v("Section deleted.","info",{action:{label:"Undo",fn:()=>i.undo()}}))}})),e("div",{class:"stack mt"},u("Heading",p("heading",{maxlength:120,placeholder:"Section heading (emoji welcome)"})),u("Content (Markdown)",b,{help:"Supports headings, lists, links, tables, code blocks and GitHub-supported HTML."}),e("div",{class:"grid-2"},u("Image URL (optional)",p("image",{type:"url",maxlength:600,placeholder:"https://\u2026",validate:n=>w(n)})),u("Image width (optional)",p("imageWidth",{maxlength:5,placeholder:"e.g. 400 or 60%"}))),x.length?e("div",{class:"stack"},e("span",{class:"field-label",text:"Links"}),x):null,e("div",{},k("Add link",{cls:"btn btn-sm btn-outline",icon:"link",onClick:()=>i.mutate(n=>{n.custom[l].links.push({label:"",url:""})},{reason:"structure"})})))))})}function S(a,m,i,h,c=!1){const t=e("input",{type:c?"url":"text",value:i||"",placeholder:h,maxlength:c?300:80});return t.addEventListener("input",()=>{a.set(m,t.value,{coalesce:m}),c&&t.setAttribute("aria-invalid",String(!!t.value&&!w(t.value,{allowMailto:!0})))}),t}

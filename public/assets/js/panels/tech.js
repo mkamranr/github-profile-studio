@@ -1,8 +1,1 @@
-/** Tech Stack panel (the selector itself lives in technology-selector.js). */
-import { panelHead } from '../components.js';
-import { renderTechSelector } from '../technology-selector.js';
-
-export async function render(root, app) {
-  root.append(panelHead('Tech Stack', 'Search the catalog and click to add. Drag the selected chips to reorder.'));
-  await renderTechSelector(root, app);
-}
+import{panelHead as c,card as o,button as a,h as e}from"../components.js";import{renderTechSelector as d}from"../technology-selector.js";import{openAutoDetect as i}from"../autodetect.js";export async function render(t,r){t.append(c("Tech Stack","Search the catalog and click to add. Drag the selected chips to reorder.")),t.append(o(null,e("div",{class:"detect-cta"},e("p",{class:"muted"},e("strong",{text:"Auto-detect from GitHub"}),e("br"),"Reads your public repositories and suggests what you build with. You review everything before it is added."),a("Auto-detect",{cls:"btn btn-sm btn-primary",icon:"sparkles",onClick:()=>i(r)})))),await d(t,r)}

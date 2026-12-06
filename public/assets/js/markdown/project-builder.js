@@ -1,49 +1,5 @@
-/** Project showcase: Markdown list, table or repository pin cards. */
-import { safeUrl, escMdInline, oneLine, img, link, withQuery, validGithubUsername } from './markdown-utils.js';
-import { section, headingFor } from './section-builder.js';
-
-function repoUrl(ctx, p) {
-  const own = safeUrl(p.url);
-  if (own) return own;
-  const owner = validGithubUsername(p.owner) ? p.owner : ctx.username;
-  return owner && /^[\w.-]{1,100}$/.test(p.name) ? `https://github.com/${owner}/${p.name}` : '';
-}
-
-export function buildProjects(ctx) {
-  const pr = ctx.state.projects;
-  const items = (pr.items || []).filter(p => oneLine(p.name));
-  if (!items.length) return '';
-  let body = '';
-
-  if (pr.style === 'cards') {
-    const cards = items.map(p => {
-      const owner = validGithubUsername(p.owner) ? p.owner : ctx.username;
-      if (!owner || !/^[\w.-]{1,100}$/.test(p.name)) return '';
-      const src = withQuery(ctx.providers.pin, { username: owner, repo: p.name, theme: pr.cardTheme || 'default', hide_border: true });
-      return link(repoUrl(ctx, p), img(src, p.name, { width: '49%' }));
-    }).filter(Boolean);
-    if (!cards.length) return '';
-    body = cards.join('\n');
-    return section(ctx, headingFor(ctx, 'projects'), body);
-  }
-
-  if (pr.style === 'table') {
-    const cell = v => escMdInline(v).replace(/\|/g, '\\|');
-    const rows = items.map(p => {
-      const url = repoUrl(ctx, p);
-      const name = url ? `[**${cell(p.name)}**](${url})` : `**${cell(p.name)}**`;
-      return `| ${name} | ${cell(oneLine(p.description)) || '—'} | ${cell(p.language) || '—'} | ${+p.stars || 0} |`;
-    });
-    body = ['| Project | Description | Language | ⭐ |', '|---|---|---|---|', ...rows].join('\n');
-    return section(ctx, headingFor(ctx, 'projects'), body, { centered: false });
-  }
-
-  body = items.map(p => {
-    const url = repoUrl(ctx, p);
-    const name = url ? `[**${escMdInline(p.name)}**](${url})` : `**${escMdInline(p.name)}**`;
-    const meta = [p.language ? `\`${p.language.replace(/`/g, '')}\`` : '', +p.stars ? `⭐ ${+p.stars}` : '', +p.forks ? `🍴 ${+p.forks}` : ''].filter(Boolean).join(' · ');
-    const desc = oneLine(p.description);
-    return `- ${name}${desc ? ` — ${desc}` : ''}${meta ? `  \n  ${meta}` : ''}`;
-  }).join('\n');
-  return section(ctx, headingFor(ctx, 'projects'), body, { centered: false });
-}
+import{safeUrl as g,escMdInline as l,oneLine as u,img as w,link as h,withQuery as j,validGithubUsername as d}from"./markdown-utils.js";import{section as c,headingFor as $}from"./section-builder.js";function f(n,t){const a=g(t.url);if(a)return a;const s=d(t.owner)?t.owner:n.username;return s&&/^[\w.-]{1,100}$/.test(t.name)?`https://github.com/${s}/${t.name}`:""}export function buildProjects(n){const t=n.state.projects,a=(t.items||[]).filter(e=>u(e.name));if(!a.length)return"";let s="";if(t.style==="cards"){const e=a.map(o=>{const r=d(o.owner)?o.owner:n.username;if(!r||!/^[\w.-]{1,100}$/.test(o.name))return"";const i=j(n.providers.pin,{username:r,repo:o.name,theme:t.cardTheme||"default",hide_border:!0});return h(f(n,o),w(i,o.name,{width:"49%"}))}).filter(Boolean);return e.length?(s=e.join(`
+`),c(n,$(n,"projects"),s)):""}if(t.style==="table"){const e=r=>l(r).replace(/\|/g,"\\|");return s=["| Project | Description | Language | \u2B50 |","|---|---|---|---|",...a.map(r=>{const i=f(n,r);return`| ${i?`[**${e(r.name)}**](${i})`:`**${e(r.name)}**`} | ${e(u(r.description))||"\u2014"} | ${e(r.language)||"\u2014"} | ${+r.stars||0} |`})].join(`
+`),c(n,$(n,"projects"),s,{centered:!1})}return s=a.map(e=>{const o=f(n,e),r=o?`[**${l(e.name)}**](${o})`:`**${l(e.name)}**`,i=[e.language?`\`${e.language.replace(/`/g,"")}\``:"",+e.stars?`\u2B50 ${+e.stars}`:"",+e.forks?`\u{1F374} ${+e.forks}`:""].filter(Boolean).join(" \xB7 "),m=u(e.description);return`- ${r}${m?` \u2014 ${m}`:""}${i?`  
+  ${i}`:""}`}).join(`
+`),c(n,$(n,"projects"),s,{centered:!1})}

@@ -1,16 +1,1 @@
-/** Social Links panel. */
-import { h, panelHead, card, segmented, selectInput, sectionBar } from '../components.js';
-import { linkManager } from './link-manager.js';
-import { BADGE_STYLES } from '../markdown/badge-builder.js';
-
-export async function render(root, app) {
-  const { store } = app;
-  const { social } = await app.load('social-platforms');
-  root.append(panelHead('Social Links', 'Where people can find you. Usernames are turned into full links automatically.'));
-  root.append(sectionBar(store, 'social'));
-  root.append(card('Style',
-    h('div', { class: 'grid-2' },
-      segmented(store, 'social.style', [['badges', 'Badges'], ['icons', 'Icons only'], ['text', 'Text links']], { label: 'Display', onChange: () => app.rerender() }),
-      store.state.social.style === 'badges' ? selectInput(store, 'social.badgeStyle', BADGE_STYLES, { label: 'Badge style' }) : h('span'))));
-  root.append(...linkManager(app, { listPath: 'social.links', sectionId: 'social', platforms: social, textKey: 'label', textLabel: 'Label (optional)' }));
-}
+import{h as s,panelHead as t,card as i,segmented as o,selectInput as c,sectionBar as d}from"../components.js";import{linkManager as r}from"./link-manager.js";import{BADGE_STYLES as p}from"../markdown/badge-builder.js";export async function render(e,a){const{store:l}=a,{social:n}=await a.load("social-platforms");e.append(t("Social Links","Where people can find you. Usernames are turned into full links automatically.")),e.append(d(l,"social")),e.append(i("Style",s("div",{class:"grid-2"},o(l,"social.style",[["badges","Badges"],["icons","Icons only"],["text","Text links"]],{label:"Display",onChange:()=>a.rerender()}),l.state.social.style==="badges"?c(l,"social.badgeStyle",p,{label:"Badge style"}):s("span")))),e.append(...r(a,{listPath:"social.links",sectionId:"social",platforms:n,textKey:"label",textLabel:"Label (optional)"}))}

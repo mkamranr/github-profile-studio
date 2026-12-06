@@ -1,19 +1,6 @@
-/** User-defined sections: heading, free Markdown, optional image and links. */
-import { img, safeUrl, escMdInline, oneLine } from './markdown-utils.js';
-import { section } from './section-builder.js';
+import{img as g,safeUrl as u,escMdInline as f,oneLine as l}from"./markdown-utils.js";import{section as p}from"./section-builder.js";export function buildCustomSection(o,n){if(!n)return"";const e=[],r=(n.content||"").trim();r&&e.push(r);const m=/^\d{1,4}%?$/.test(String(n.imageWidth||""))?n.imageWidth:"",t=g(n.image,l(n.heading)||"image",{width:m});t&&e.push(o.align==="center"?`<p align="center">
+  ${t}
+</p>`:t);const s=(n.links||[]).map(a=>{const i=u(a.url,{allowMailto:!0});return i?`- [${f(l(a.label)||i)}](${i})`:""}).filter(Boolean);return s.length&&e.push(s.join(`
+`)),p(o,n.heading,e.join(`
 
-export function buildCustomSection(ctx, c) {
-  if (!c) return '';
-  const parts = [];
-  const content = (c.content || '').trim();
-  if (content) parts.push(content);
-  const width = /^\d{1,4}%?$/.test(String(c.imageWidth || '')) ? c.imageWidth : '';
-  const image = img(c.image, oneLine(c.heading) || 'image', { width });
-  if (image) parts.push(ctx.align === 'center' ? `<p align="center">\n  ${image}\n</p>` : image);
-  const links = (c.links || []).map(l => {
-    const url = safeUrl(l.url, { allowMailto: true });
-    return url ? `- [${escMdInline(oneLine(l.label) || url)}](${url})` : '';
-  }).filter(Boolean);
-  if (links.length) parts.push(links.join('\n'));
-  return section(ctx, c.heading, parts.join('\n\n'), { centered: false });
-}
+`),{centered:!1})}
