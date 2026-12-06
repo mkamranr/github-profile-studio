@@ -181,8 +181,9 @@ GitHub shows a README on your profile when it lives in a **public repository nam
 
 If you can't change the document root, extract the project's contents directly into `public_html/`. The root
 `.htaccess` routes every request into `public/`, and `app/`, `storage/`, `config/` and `database/` each carry a
-deny-all `.htaccess`. Pages will be served under `/public/…`. Verify that `/config/config.php` and `/storage/`
-return 403 or 404.
+deny-all `.htaccess`. Addresses stay clean (`/editor.php`, not `/public/editor.php`), and old links that still contain
+`/public/` are redirected. If you set `app.url`, use the site address without `/public`. Verify that
+`/config/config.php` and `/storage/` return 403 or 404.
 
 ### Recommended: a GitHub token
 
